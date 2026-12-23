@@ -9,15 +9,15 @@ export function Footer() {
             </div>
             <div>
                 <ul className="flex text-xs text-[#9198a1]">
-                    <li className="mx-2">Terms</li>
-                    <li className="mx-2">Privacy</li>
-                    <li className="mx-2">Security</li>
-                    <li className="mx-2">Status</li>
-                    <li className="mx-2">Community</li>
-                    <li className="mx-2">Docs</li>
-                    <li className="mx-2">Contact</li>
-                    <li className="mx-2">Manage cookies</li>
-                    <li className="mx-2">Do not share my personal information</li>
+                    <li className="mx-2 hover:text-[#4493f8] hover:underline cursor-pointer">Terms</li>
+                    <li className="mx-2 hover:text-[#4493f8] hover:underline cursor-pointer">Privacy</li>
+                    <li className="mx-2 hover:text-[#4493f8] hover:underline cursor-pointer">Security</li>
+                    <li className="mx-2 hover:text-[#4493f8] hover:underline cursor-pointer">Status</li>
+                    <li className="mx-2 hover:text-[#4493f8] hover:underline cursor-pointer">Community</li>
+                    <li className="mx-2 hover:text-[#4493f8] hover:underline cursor-pointer">Docs</li>
+                    <li className="mx-2 hover:text-[#4493f8] hover:underline cursor-pointer">Contact</li>
+                    <li className="mx-2 hover:text-[#4493f8] hover:underline cursor-pointer">Manage cookies</li>
+                    <li className="mx-2 hover:text-[#4493f8] hover:underline cursor-pointer">Do not share my personal information</li>
                 </ul>
             </div>
         </div>
