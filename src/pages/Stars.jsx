@@ -1,8 +1,18 @@
+import { useEffect, useState } from "react"
 import { Footer } from "../components/Footer"
 import { Header } from "../components/Header"
 import { User } from "../components/User"
+import { getLiked } from "../services/profile"
+import { Repo } from "../components/Repo"
 
 export function Stars() {
+
+    const [liked, setLiked] = useState([]);
+
+    useEffect(() => {
+        getLiked("melihkostk").then(setLiked);
+    }, [])
+
     return (
         <div className="flex flex-col items-center bg-[#0d1117] min-h-screen">
             <Header page="projects" />
@@ -49,11 +59,23 @@ export function Stars() {
                                 </div>
                             </div>
                         </div>
-                        <div className="p-8 mt-8 flex flex-col items-center">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#9198a1" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="lucide mb-2 lucide-star preview-icon"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" /></svg>
-                            <h3 className="text-xl mb-2 text-[#f0f6fc] font-medium">You don’t have any starred repositories yet.</h3>
-                            <p className="mb-2.5 text-sm text-[#9198a1]">As you <a className="text-[#4493f8] underline cursor-pointer">explore GitHub</a>, star repositories to save them for later and they’ll show up here.</p>
-                        </div>
+                        {liked.length > 0 ?
+                            <div>
+                                {liked.map(item => (
+                                    <Repo
+                                        key={item.id}
+                                        name={item.name}
+                                        language={item.language} 
+                                    />
+                                ))}
+                            </div>
+                            :
+                            <div className="p-8 mt-8 flex flex-col items-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#9198a1" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="lucide mb-2 lucide-star preview-icon"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" /></svg>
+                                <h3 className="text-xl mb-2 text-[#f0f6fc] font-medium">You don’t have any starred repositories yet.</h3>
+                                <p className="mb-2.5 text-sm text-[#9198a1]">As you <a className="text-[#4493f8] underline cursor-pointer">explore GitHub</a>, star repositories to save them for later and they’ll show up here.</p>
+                            </div>
+                        }
                     </div>
                 </div>
             </div>

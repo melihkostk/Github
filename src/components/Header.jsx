@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 
-export function Header({page}) {
+export function Header({repos}) {
     return (
         <div className="bg-black flex flex-col w-full">
             <div className="flex items-center">
@@ -84,15 +84,7 @@ export function Header({page}) {
                             <path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z" />
                         </svg>
                         <span>Repositories</span>
-                        <div className="font-medium bg-[#656c7633] py-0.5 px-1.5 rounded-full">18</div>
-                    </Link>
-                </div>
-                <div>
-                    <Link to={"/projects"} className={`py-1.5 ${page === "projects" ? "font-medium" : "" } rounded-md px-2 flex items-center mb-2 gap-2 hover:bg-[#656c7633] transition-colors duration-300 ease-in-out`} href="">
-                        <svg viewBox="0 0 16 16" width="16" height="16" fill="#9198a1" aria-hidden="true">
-                            <path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v12.5A1.75 1.75 0 0 1 14.25 16H1.75A1.75 1.75 0 0 1 0 14.25ZM6.5 6.5v8h7.75a.25.25 0 0 0 .25-.25V6.5Zm8-1.5V1.75a.25.25 0 0 0-.25-.25H6.5V5Zm-13 1.5v7.75c0 .138.112.25.25.25H5v-8ZM5 5V1.5H1.75a.25.25 0 0 0-.25.25V5Z" />
-                        </svg>
-                        Projects
+                        <div className="font-medium bg-[#656c7633] py-0.5 px-1.5 rounded-full">{repos?.length}</div>
                     </Link>
                 </div>
                 <div>
