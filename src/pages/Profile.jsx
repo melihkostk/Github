@@ -5,7 +5,7 @@ import { User } from "../components/User";
 
 export function Profile() {
     return (
-        <div className="flex flex-col items-center bg-[#0d1117]">
+        <div className="flex flex-col items-center bg-[#0d1117] min-h-screen">
             <Header />
             <div className="max-w-[80%] w-full mt-2">
                 <div className="flex gap-10">
