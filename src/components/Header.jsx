@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 
-export function Header() {
+export function Header({page}) {
     return (
         <div className="bg-black flex flex-col w-full">
             <div className="flex items-center">
@@ -88,12 +88,12 @@ export function Header() {
                     </Link>
                 </div>
                 <div>
-                    <a className="py-1.5 rounded-md px-2 flex items-center mb-2 gap-2 hover:bg-[#656c7633] transition-colors duration-300 ease-in-out" href="">
+                    <Link to={"/projects"} className={`py-1.5 ${page === "projects" ? "font-medium" : "" } rounded-md px-2 flex items-center mb-2 gap-2 hover:bg-[#656c7633] transition-colors duration-300 ease-in-out`} href="">
                         <svg viewBox="0 0 16 16" width="16" height="16" fill="#9198a1" aria-hidden="true">
                             <path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v12.5A1.75 1.75 0 0 1 14.25 16H1.75A1.75 1.75 0 0 1 0 14.25ZM6.5 6.5v8h7.75a.25.25 0 0 0 .25-.25V6.5Zm8-1.5V1.75a.25.25 0 0 0-.25-.25H6.5V5Zm-13 1.5v7.75c0 .138.112.25.25.25H5v-8ZM5 5V1.5H1.75a.25.25 0 0 0-.25.25V5Z" />
                         </svg>
                         Projects
-                    </a>
+                    </Link>
                 </div>
                 <div>
                     <Link to={"/packages"} className="py-1.5 rounded-md px-2 flex items-center mb-2 gap-2 hover:bg-[#656c7633] transition-colors duration-300 ease-in-out" href="">

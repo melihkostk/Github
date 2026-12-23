@@ -3,6 +3,7 @@ import './App.css'
 import { Profile } from './pages/Profile'
 import { Repositories } from './pages/Repositories'
 import { Packages } from './pages/Packages'
+import { Projects } from './pages/Projects'
 
 function App() {
 
@@ -13,6 +14,7 @@ function App() {
           <Route path="/" element={<Profile />}></Route>
           <Route path="/repo" element={<Repositories />}></Route>
           <Route path='/packages' element={<Packages />}></Route>
+          <Route path='/projects' element={<Projects />}></Route>
         </Routes>
       </BrowserRouter>
     </>
