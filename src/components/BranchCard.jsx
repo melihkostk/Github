@@ -1,10 +1,10 @@
-export function BranchCard() {
+export function BranchCard({ name }) {
     return (
         <tr>
             <td className="py-2 pl-4 pr-3">
                 <div className="h-8 flex gap-2 items-center">
                     <div className="text-xs text-[#4493f8] px-1.5 py-0.5 rounded-md bg-[#388bfd1a]">
-                        main
+                        {name}
                     </div>
                     <button className="w-8 h-8 rounded-md flex items-center justify-center hover:bg-[#656c7633] transition-colors duration-300 ease-in-out cursor-pointer">
                         <svg
@@ -26,7 +26,7 @@ export function BranchCard() {
             </td>
             <td className="py-2 px-3 text-xs text-[#f0f6fc]">
                 <div className="flex items-center">
-                    <img src="https://avatars.githubusercontent.com/u/121607793?s=32&v=4" alt="melihkostk" width={16} height={16} className="github-avatar mr-2 rounded-full"/>
+                    <img src="https://avatars.githubusercontent.com/u/121607793?s=32&v=4" alt="melihkostk" width={16} height={16} className="github-avatar mr-2 rounded-full" />
                     <p>1 hours ago</p>
                 </div>
             </td>

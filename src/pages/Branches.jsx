@@ -1,9 +1,21 @@
+import { useEffect, useState } from "react";
 import { BranchCard } from "../components/BranchCard";
 import { BranchSidebar } from "../components/BranchSidebar";
 import { Footer } from "../components/Footer";
 import { Header } from "../components/Header";
+import { useParams } from "react-router";
+import { getBranches } from "../services/profile";
 
 export function Branches() {
+
+    const { name } = useParams();
+
+    const [branches, setBranches] = useState([]);
+
+    useEffect(() => {
+        getBranches(name).then(setBranches);
+    }, [name])
+
     return (
         <div className="flex flex-col items-center bg-[#0d1117] min-h-screen">
             <Header />
@@ -33,10 +45,9 @@ export function Branches() {
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <BranchCard />
-                                        <BranchCard />
-                                        <BranchCard />
-                                        <BranchCard />
+                                        {branches.map(item => (
+                                            <BranchCard key={item.commit.sha} name={item.name} />
+                                        ))}
                                     </tbody>
                                 </table>
 

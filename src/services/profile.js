@@ -24,3 +24,8 @@ export const getCommits = async (name) => {
     const response = await api.get(`/repos/melihkostk/${name}/commits`);
     return response.data;
 }
+
+export const getBranches = async (name) => {
+    const response = await api.get(`/repos/melihkostk/${name}/branches`);
+    return response.data;
+}
