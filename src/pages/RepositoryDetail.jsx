@@ -65,14 +65,14 @@ export function RepositoryDetail() {
                                         </svg>
                                     </span>
                                 </button>
-                                <span className="flex items-center">
+                                <Link to={`/melihkostk/${name}/branches`} className="flex px-1 h-7.5 rounded-md items-center cursor-pointer hover:bg-[#656c7633] transition-colors duration-300 ease-in-out">
                                     <span>
                                         <svg aria-hidden="true" focusable="false" className="octicon octicon-git-branch mr-2" viewBox="0 0 16 16" width="16" height="16" fill="#9198a1" style={{ verticalAlign: "text-bottom" }}>
                                             <path d="M9.5 3.25a2.25 2.25 0 1 1 3 2.122V6A2.5 2.5 0 0 1 10 8.5H6a1 1 0 0 0-1 1v1.128a2.251 2.251 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.5 0v1.836A2.493 2.493 0 0 1 6 7h4a1 1 0 0 0 1-1v-.628A2.25 2.25 0 0 1 9.5 3.25Zm-6 0a.75.75 0 1 0 1.5 0 .75.75 0 0 0-1.5 0Zm8.25-.75a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5ZM4.25 12a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Z" />
                                         </svg>
                                     </span>
                                     <span className="text-[#9198a1] font-medium"><span className="text-[#f0f6fc]">1</span> Branch</span>
-                                </span>
+                                </Link>
                                 <span className="flex items-center">
                                     <span>
                                         <svg aria-hidden="true" focusable="false" className="octicon octicon-tag mr-2" viewBox="0 0 16 16" width="16" height="16" fill="#9198a1" style={{ verticalAlign: "text-bottom" }}>
@@ -121,7 +121,7 @@ export function RepositoryDetail() {
                                                 <path d="m.427 1.927 1.215 1.215a8.002 8.002 0 1 1-1.6 5.685.75.75 0 1 1 1.493-.154 6.5 6.5 0 1 0 1.18-4.458l1.358 1.358A.25.25 0 0 1 3.896 6H.25A.25.25 0 0 1 0 5.75V2.104a.25.25 0 0 1 .427-.177ZM7.75 4a.75.75 0 0 1 .75.75v2.992l2.028.812a.75.75 0 0 1-.557 1.392l-2.5-1A.751.751 0 0 1 7 8.25v-3.5A.75.75 0 0 1 7.75 4Z" />
                                             </svg>
                                         </span>
-                                        <Link to={`/repo/${name}/commits/main`} className="text-[#f0f6fc] text-xs font-medium cursor-pointer">
+                                        <Link to={`/melihkostk/${name}/commits/main`} className="text-[#f0f6fc] text-xs font-medium cursor-pointer">
                                             <span>{commits?.length}</span> Commits
                                         </Link>
                                     </div>

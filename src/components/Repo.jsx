@@ -5,7 +5,7 @@ export function Repo({ name, language }) {
         <div className="py-6 border-b border-[#3d444db3] flex justify-between">
             <div>
                 <h3>
-                    <Link to={`/repo/${name}`} className="text-[#4493f8] text-xl cursor-pointer font-medium hover:underline transition-all duration-300 ease-in-out">
+                    <Link to={`/melihkostk/${name}`} className="text-[#4493f8] text-xl cursor-pointer font-medium hover:underline transition-all duration-300 ease-in-out">
                         {name}
                     </Link>
                     <span className="text-[#9198a1] border border-[#3d444d] px-1.5 rounded-full text-xs ml-1">
