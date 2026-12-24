@@ -1,0 +1,212 @@
+import { useParams } from "react-router"
+import { Header } from "../components/Header"
+import { FileCard } from "../components/FileCard";
+
+export function RepositoryDetail() {
+
+    const { name } = useParams();
+
+    return (
+        <div className="flex flex-col items-center bg-[#0d1117] min-h-screen">
+            <Header />
+            <div className="max-w-[80%] w-full p-4 border-b border-[#3d444d]">
+                <div className="flex items-center justify-between">
+                    <div className="flex items-center">
+                        <img data-component="Avatar" className="mr-2 shrink-0 prc-Avatar-Avatar-0xaUi rounded-full" alt="melihkostk" width={24} height={24} style={{ "--avatarSize-regular": "24px" }} src="https://avatars.githubusercontent.com/u/121607793?s=60&v=4" data-testid="github-avatar" />
+                        <p className="text-xl mr-2 text-[#f0f6fc] font-medium">{name}</p>
+                        <div className="text-xs text-[#9198a1] rounded-full px-1.5 border border-[#3d444db3] max-w-fit">Public</div>
+                    </div>
+                    <div>
+                        <button className="flex items-center bg-[#212830] px-2 rounded-md border border-[#3d444d] h-8">
+                            <span className="w-4 h-4 mr-1">
+                                <svg aria-hidden="true" focusable="false" className="octicon octicon-pin" viewBox="0 0 16 16" width="16" height="16" fill="#9198a1" style={{ verticalAlign: "text-bottom" }}>
+                                    <path d="m11.294.984 3.722 3.722a1.75 1.75 0 0 1-.504 2.826l-1.327.613a3.089 3.089 0 0 0-1.707 2.084l-.584 2.454c-.317 1.332-1.972 1.8-2.94.832L5.75 11.311 1.78 15.28a.749.749 0 1 1-1.06-1.06l3.969-3.97-2.204-2.204c-.968-.968-.5-2.623.832-2.94l2.454-.584a3.08 3.08 0 0 0 2.084-1.707l.613-1.327a1.75 1.75 0 0 1 2.826-.504ZM6.283 9.723l2.732 2.731a.25.25 0 0 0 .42-.119l.584-2.454a4.586 4.586 0 0 1 2.537-3.098l1.328-.613a.25.25 0 0 0 .072-.404l-3.722-3.722a.25.25 0 0 0-.404.072l-.613 1.328a4.584 4.584 0 0 1-3.098 2.537l-2.454.584a.25.25 0 0 0-.119.42l2.731 2.732Z" />
+                                </svg>
+                            </span>
+                            <span className="text-xs text-[#f0f6fc] font-medium">Pin</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div className="max-w-[80%] w-full flex">
+                <div>
+                    <div className="p-4">
+                        <div className="pt-2 pb-4 flex justify-between items-center">
+                            <div className="flex gap-2">
+                                <button className="flex items-center bg-[#212830] px-2 rounded-md border border-[#3d444d] h-8">
+                                    <svg aria-hidden="true" focusable="false" className="octicon octicon-git-branch mr-2" viewBox="0 0 16 16" width="16" height="16" fill="#9198a1" style={{ verticalAlign: "text-bottom" }}>
+                                        <path d="M9.5 3.25a2.25 2.25 0 1 1 3 2.122V6A2.5 2.5 0 0 1 10 8.5H6a1 1 0 0 0-1 1v1.128a2.251 2.251 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.5 0v1.836A2.493 2.493 0 0 1 6 7h4a1 1 0 0 0 1-1v-.628A2.25 2.25 0 0 1 9.5 3.25Zm-6 0a.75.75 0 1 0 1.5 0 .75.75 0 0 0-1.5 0Zm8.25-.75a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5ZM4.25 12a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Z"
+                                        />
+                                    </svg>
+                                    <span className="text-[#f0f6fc] text-sm font-medium">main</span>
+                                    <span className="ml-2">
+                                        <svg aria-hidden="true" focusable="false" className="octicon octicon-triangle-down" viewBox="0 0 16 16" width="16" height="16" fill="#9198a1" style={{ verticalAlign: "text-bottom" }}>
+                                            <path d="m4.427 7.427 3.396 3.396a.25.25 0 0 0 .354 0l3.396-3.396A.25.25 0 0 0 11.396 7H4.604a.25.25 0 0 0-.177.427Z" />
+                                        </svg>
+                                    </span>
+                                </button>
+                                <span className="flex items-center">
+                                    <span>
+                                        <svg aria-hidden="true" focusable="false" className="octicon octicon-git-branch mr-2" viewBox="0 0 16 16" width="16" height="16" fill="#9198a1" style={{ verticalAlign: "text-bottom" }}>
+                                            <path d="M9.5 3.25a2.25 2.25 0 1 1 3 2.122V6A2.5 2.5 0 0 1 10 8.5H6a1 1 0 0 0-1 1v1.128a2.251 2.251 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.5 0v1.836A2.493 2.493 0 0 1 6 7h4a1 1 0 0 0 1-1v-.628A2.25 2.25 0 0 1 9.5 3.25Zm-6 0a.75.75 0 1 0 1.5 0 .75.75 0 0 0-1.5 0Zm8.25-.75a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5ZM4.25 12a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Z" />
+                                        </svg>
+                                    </span>
+                                    <span className="text-[#9198a1] font-medium"><span className="text-[#f0f6fc]">1</span> Branch</span>
+                                </span>
+                                <span className="flex items-center">
+                                    <span>
+                                        <svg aria-hidden="true" focusable="false" className="octicon octicon-tag mr-2" viewBox="0 0 16 16" width="16" height="16" fill="#9198a1" style={{ verticalAlign: "text-bottom" }}>
+                                            <path d="M1 7.775V2.75C1 1.784 1.784 1 2.75 1h5.025c.464 0 .91.184 1.238.513l6.25 6.25a1.75 1.75 0 0 1 0 2.474l-5.026 5.026a1.75 1.75 0 0 1-2.474 0l-6.25-6.25A1.752 1.752 0 0 1 1 7.775Zm1.5 0c0 .066.026.13.073.177l6.25 6.25a.25.25 0 0 0 .354 0l5.025-5.025a.25.25 0 0 0 0-.354l-6.25-6.25a.25.25 0 0 0-.177-.073H2.75a.25.25 0 0 0-.25.25ZM6 5a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z" />
+                                        </svg>
+                                    </span>
+                                    <span className="text-[#9198a1] font-medium"><span className="text-[#f0f6fc]">0</span> Tags</span>
+                                </span>
+                            </div>
+                            <div className="flex gap-2">
+                                <input className="rounded-md border border-[#3d444d] text-[#f0f6fc] px-2" type="text" placeholder="Go to file" />
+                                <button className="flex items-center bg-[#212830] px-2 rounded-md border border-[#3d444d] h-8">
+                                    <span className="text-sm text-[#f0f6fc] font-medium">Add file</span>
+                                    <span className="ml-2">
+                                        <svg aria-hidden="true" focusable="false" className="octicon octicon-triangle-down" viewBox="0 0 16 16" width="16" height="16" fill="#9198a1" style={{ verticalAlign: "text-bottom" }}>
+                                            <path d="m4.427 7.427 3.396 3.396a.25.25 0 0 0 .354 0l3.396-3.396A.25.25 0 0 0 11.396 7H4.604a.25.25 0 0 0-.177.427Z" />
+                                        </svg>
+                                    </span>
+                                </button>
+                                <button className="flex items-center bg-[#238636] px-2 rounded-md border border-[#238636] h-8">
+                                    <span className="prc-Button-Visual-YNt2F mr-2 prc-Button-LeadingVisual-UySKu prc-Button-VisualWrap-E4cnq">
+                                        <svg aria-hidden="true" focusable="false" className="octicon octicon-code hide-sm" viewBox="0 0 16 16" width="16" height="16" fill="#f0f6fc" style={{ verticalAlign: "text-bottom" }}>
+                                            <path d="m11.28 3.22 4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L13.94 8l-3.72-3.72a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215Zm-6.56 0a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L2.06 8l3.72 3.72a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L.47 8.53a.75.75 0 0 1 0-1.06Z" />
+                                        </svg>
+                                    </span>
+                                    <span className="text-sm text-[#f0f6fc] font-medium">Code</span>
+                                    <span className="ml-2">
+                                        <svg aria-hidden="true" focusable="false" className="octicon octicon-triangle-down" viewBox="0 0 16 16" width="16" height="16" fill="#f0f6fc" style={{ verticalAlign: "text-bottom" }}>
+                                            <path d="m4.427 7.427 3.396 3.396a.25.25 0 0 0 .354 0l3.396-3.396A.25.25 0 0 0 11.396 7H4.604a.25.25 0 0 0-.177.427Z" />
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                        <div>
+                            <div className="border border-[#3d444d] rounded-md">
+                                <div className="flex items-center p-3 bg-[#151b23] rounded-t-md">
+                                    <img data-component="Avatar" className="mr-2 shrink-0 prc-Avatar-Avatar-0xaUi rounded-full" alt="melihkostk" width={24} height={24} style={{ "--avatarSize-regular": "24px" }} src="https://avatars.githubusercontent.com/u/121607793?s=60&v=4" data-testid="github-avatar" />
+                                    <p className="mr-2 text-sm text-[#f0f6fc] font-medium">melihkostk</p>
+                                    <p className="text-[#9198a1] text-sm">Repos and liked repos taken from api</p>
+                                </div>
+                                <div>
+                                    <FileCard />
+                                    <FileCard />
+                                    <FileCard />
+                                    <FileCard />
+                                    <FileCard />
+                                    <FileCard />
+                                    <FileCard />
+                                    <FileCard />
+                                    <FileCard />
+                                </div>
+                            </div>
+                            <div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div className="p-4">
+                        <div className="border border-[#3d444d] rounded-md">
+                            <div className="pt-2 px-2 border-b border-[#3d444d]">
+                                <div className="flex items-center px-2 py-1.5 mb-2">
+                                    <span className="mr-2">
+                                        <svg aria-hidden="true" focusable="false" className="octicon octicon-book" viewBox="0 0 16 16" width="16" height="16" fill="#9198a1" style={{ verticalAlign: "text-bottom" }}>
+                                            <path d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Zm7.251 10.324.004-5.073-.002-2.253A2.25 2.25 0 0 0 5.003 2.5H1.5v9h3.757a3.75 3.75 0 0 1 1.994.574ZM8.755 4.75l-.004 7.322a3.752 3.752 0 0 1 1.992-.572H14.5v-9h-3.495a2.25 2.25 0 0 0-2.25 2.25Z" />
+                                        </svg>
+                                    </span>
+                                    <span className="text-sm text-[#f0f6fc] font-medium">
+                                        README
+                                    </span>
+                                </div>
+                            </div>
+                            <div className="p-8">
+                                <h1 className="text-[2rem] mb-4 pb-2.5 border-b border-[#3d444d] text-[#f0f6fc] font-medium">React + Vite</h1>
+                                <p className="text-[#f0f6fc] text-base">This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.</p>
+                                <h2 className="text-2xl text-[#f0f6fc]  border-b border-[#3d444d] mt-6 mb-4 pb-[7.2px]">React Compiler</h2>
+                                <p className="text-[#f0f6fc] text-base">The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see this document</p>
+                                <h2 className="text-2xl text-[#f0f6fc]  border-b border-[#3d444d] mt-6 mb-4 pb-[7.2px]">Expanding the ESLint configuration</h2>
+                                <p className="text-[#f0f6fc] text-base">If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the TS template for information on how to integrate TypeScript and typescript-eslint in your project.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div className="p-6">
+                    <div className="py-3 border-b border-[#3d444d]">
+                        <span className="text-base text-[#f0f6fc] font-medium">About</span>
+                        <div className="text-base my-3 text-[#9198a1] italic">No description, website, or topics provided.</div>
+                        <div>
+                            <a className="block text-[#9198a1] mt-2" href="">
+                                <span>
+
+                                </span>
+                                <span>
+                                    Readme
+                                </span>
+                            </a>
+                            <a className="block text-[#9198a1] mt-2" href="">
+                                <span>
+
+                                </span>
+                                <span>
+                                    Activity
+                                </span>
+                            </a>
+                            <a className="block text-[#9198a1] mt-2" href="">
+                                <span>
+
+                                </span>
+                                <span>
+                                    1 star
+                                </span>
+                            </a>
+                            <a className="block text-[#9198a1] mt-2" href="">
+                                <span>
+
+                                </span>
+                                <span>
+                                    0 watching
+                                </span>
+                            </a>
+                            <a className="block text-[#9198a1] mt-2" href="">
+                                <span>
+
+                                </span>
+                                <span>
+                                    0 forks
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+                    <div className="py-4 border-b border-[#3d444d]">
+                        <h2 className="mb-3 text-xl text-[#f0f6fc]">Releases</h2>
+                        <p className="text-xs text-[#9198a1]">No releases published</p>
+                        <p className="text-[#4493f8] text-xs underline">Create a new release</p>
+                    </div>
+                    <div className="py-4 border-b border-[#3d444d]">
+                        <h2 className="mb-2 text-xl text-[#f0f6fc]">Releases</h2>
+                        <p className="text-xs text-[#9198a1]">No releases published</p>
+                        <p className="text-[#4493f8] text-xs underline">Create a new release</p>
+                    </div>
+                    <div className="py-4 border-b border-[#3d444d]">
+                        <h2 className="mb-2 text-xl text-[#f0f6fc]">Contributors</h2>
+                        <div className="flex items-center">
+                            <img data-component="Avatar" className="mr-2 shrink-0 prc-Avatar-Avatar-0xaUi rounded-full" alt="melihkostk" width={24} height={24} style={{ "--avatarSize-regular": "24px" }} src="https://avatars.githubusercontent.com/u/121607793?s=60&v=4" data-testid="github-avatar" />
+                            <p className="text-sm text-[#f0f6fc] font-medium">melihkostk</p>
+                            <p className="text-sm ml-1 text-[#9198a1]">Melih Kostak</p>
+                        </div>
+                    </div>
+                    <div className="py-4">
+                        <h2 className="mb-2 text-xl text-[#f0f6fc]">Languages</h2>
+                        <div className="w-full rounded-full h-2 bg-[#f1e05a]"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    )
+}
