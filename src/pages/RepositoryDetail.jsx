@@ -1,10 +1,24 @@
 import { useParams } from "react-router"
 import { Header } from "../components/Header"
 import { FileCard } from "../components/FileCard";
+import { useEffect, useState } from "react";
+import { getFiles, getReadMe } from "../services/profile";
 
 export function RepositoryDetail() {
 
     const { name } = useParams();
+
+    const [files, setFiles] = useState([]);
+
+    useEffect(() => {
+        getFiles(name).then(setFiles)
+    }, [name])
+
+    const [readme, setReadme] = useState([]);
+
+    useEffect(() => {
+        getReadMe(name).then(setReadme)
+    }, [name])
 
     return (
         <div className="flex flex-col items-center bg-[#0d1117] min-h-screen">
@@ -29,7 +43,7 @@ export function RepositoryDetail() {
                 </div>
             </div>
             <div className="max-w-[80%] w-full flex">
-                <div>
+                <div className="w-[75%]">
                     <div className="p-4">
                         <div className="pt-2 pb-4 flex justify-between items-center">
                             <div className="flex gap-2">
@@ -95,15 +109,13 @@ export function RepositoryDetail() {
                                     <p className="text-[#9198a1] text-sm">Repos and liked repos taken from api</p>
                                 </div>
                                 <div>
-                                    <FileCard />
-                                    <FileCard />
-                                    <FileCard />
-                                    <FileCard />
-                                    <FileCard />
-                                    <FileCard />
-                                    <FileCard />
-                                    <FileCard />
-                                    <FileCard />
+                                    {files.map(item => (
+                                        <FileCard
+                                            key={item.id}
+                                            name={item.name}
+                                            type={item.type}
+                                        />
+                                    ))}
                                 </div>
                             </div>
                             <div>
@@ -125,18 +137,15 @@ export function RepositoryDetail() {
                                     </span>
                                 </div>
                             </div>
-                            <div className="p-8">
-                                <h1 className="text-[2rem] mb-4 pb-2.5 border-b border-[#3d444d] text-[#f0f6fc] font-medium">React + Vite</h1>
-                                <p className="text-[#f0f6fc] text-base">This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.</p>
-                                <h2 className="text-2xl text-[#f0f6fc]  border-b border-[#3d444d] mt-6 mb-4 pb-[7.2px]">React Compiler</h2>
-                                <p className="text-[#f0f6fc] text-base">The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see this document</p>
-                                <h2 className="text-2xl text-[#f0f6fc]  border-b border-[#3d444d] mt-6 mb-4 pb-[7.2px]">Expanding the ESLint configuration</h2>
-                                <p className="text-[#f0f6fc] text-base">If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the TS template for information on how to integrate TypeScript and typescript-eslint in your project.</p>
+                            <div className="p-8 text-[#f0f6fc]">
+                                {readme?.content
+                                    ? atob(readme.content.replace(/\n/g, ''))
+                                    : 'Loading README...'}
                             </div>
                         </div>
                     </div>
                 </div>
-                <div className="p-6">
+                <div className="p-6 w-[25%]">
                     <div className="py-3 border-b border-[#3d444d]">
                         <span className="text-base text-[#f0f6fc] font-medium">About</span>
                         <div className="text-base my-3 text-[#9198a1] italic">No description, website, or topics provided.</div>

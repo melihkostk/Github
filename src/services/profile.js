@@ -9,3 +9,13 @@ export const getLiked = async (user) => {
     const response = await api.get(`/users/${user}/starred`);
     return response.data;
 }
+
+export const getFiles = async (name) => {
+    const response = await api.get(`/repos/melihkostk/${name}/contents`);
+    return response.data;
+}
+
+export const getReadMe = async (name) => {
+    const response = await api.get(`/repos/melihkostk/${name}/readme`);
+    return response.data;
+}
