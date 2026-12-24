@@ -5,6 +5,7 @@ import { Repositories } from './pages/Repositories'
 import { Packages } from './pages/Packages'
 import { Stars } from './pages/Stars'
 import { RepositoryDetail } from './pages/RepositoryDetail'
+import { Commits } from './pages/Commits'
 
 function App() {
 
@@ -17,6 +18,7 @@ function App() {
           <Route path='/packages' element={<Packages />}></Route>
           <Route path='/stars' element={<Stars />}></Route>
           <Route path='/repo/:name' element={<RepositoryDetail />}></Route>
+          <Route path='/repo/:name/commits/main' element={<Commits />}></Route>
         </Routes>
       </BrowserRouter>
     </>

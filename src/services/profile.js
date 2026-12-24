@@ -19,3 +19,8 @@ export const getReadMe = async (name) => {
     const response = await api.get(`/repos/melihkostk/${name}/readme`);
     return response.data;
 }
+
+export const getCommits = async (name) => {
+    const response = await api.get(`/repos/melihkostk/${name}/commits`);
+    return response.data;
+}

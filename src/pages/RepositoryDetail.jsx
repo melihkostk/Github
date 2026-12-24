@@ -1,8 +1,8 @@
-import { useParams } from "react-router"
+import { Link, useParams } from "react-router"
 import { Header } from "../components/Header"
 import { FileCard } from "../components/FileCard";
 import { useEffect, useState } from "react";
-import { getFiles, getReadMe } from "../services/profile";
+import { getCommits, getFiles, getReadMe } from "../services/profile";
 
 export function RepositoryDetail() {
 
@@ -18,6 +18,12 @@ export function RepositoryDetail() {
 
     useEffect(() => {
         getReadMe(name).then(setReadme)
+    }, [name])
+
+    const [commits , setCommits] = useState([]);
+
+    useEffect(() => {
+        getCommits(name).then(setCommits);
     }, [name])
 
     return (
@@ -103,10 +109,22 @@ export function RepositoryDetail() {
                         </div>
                         <div>
                             <div className="border border-[#3d444d] rounded-md">
-                                <div className="flex items-center p-3 bg-[#151b23] rounded-t-md">
-                                    <img data-component="Avatar" className="mr-2 shrink-0 prc-Avatar-Avatar-0xaUi rounded-full" alt="melihkostk" width={24} height={24} style={{ "--avatarSize-regular": "24px" }} src="https://avatars.githubusercontent.com/u/121607793?s=60&v=4" data-testid="github-avatar" />
-                                    <p className="mr-2 text-sm text-[#f0f6fc] font-medium">melihkostk</p>
-                                    <p className="text-[#9198a1] text-sm">Repos and liked repos taken from api</p>
+                                <div className="flex items-center p-3 justify-between bg-[#151b23] rounded-t-md">
+                                    <div className="flex items-center">
+                                        <img data-component="Avatar" className="mr-2 shrink-0 prc-Avatar-Avatar-0xaUi rounded-full" alt="melihkostk" width={24} height={24} style={{ "--avatarSize-regular": "24px" }} src="https://avatars.githubusercontent.com/u/121607793?s=60&v=4" data-testid="github-avatar" />
+                                        <p className="mr-2 text-sm text-[#f0f6fc] font-medium">melihkostk</p>
+                                        <p className="text-[#9198a1] text-sm">Repos and liked repos taken from api</p>
+                                    </div>
+                                    <div className="flex items-center hover:bg-[#656c7633] transition-colors duration-300 ease-in-out p-1 rounded-md">
+                                        <span className="mr-1">
+                                            <svg data-component="Octicon" aria-hidden="true" focusable="false" className="octicon octicon-history" viewBox="0 0 16 16" width="16" height="16" fill="#9198a1" style={{ verticalAlign: 'text-bottom' }}>
+                                                <path d="m.427 1.927 1.215 1.215a8.002 8.002 0 1 1-1.6 5.685.75.75 0 1 1 1.493-.154 6.5 6.5 0 1 0 1.18-4.458l1.358 1.358A.25.25 0 0 1 3.896 6H.25A.25.25 0 0 1 0 5.75V2.104a.25.25 0 0 1 .427-.177ZM7.75 4a.75.75 0 0 1 .75.75v2.992l2.028.812a.75.75 0 0 1-.557 1.392l-2.5-1A.751.751 0 0 1 7 8.25v-3.5A.75.75 0 0 1 7.75 4Z" />
+                                            </svg>
+                                        </span>
+                                        <Link to={`/repo/${name}/commits/main`} className="text-[#f0f6fc] text-xs font-medium cursor-pointer">
+                                            <span>{commits?.length}</span> Commits
+                                        </Link>
+                                    </div>
                                 </div>
                                 <div>
                                     {files.map(item => (
