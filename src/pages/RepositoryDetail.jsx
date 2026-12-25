@@ -85,14 +85,14 @@ export function RepositoryDetail() {
                                     </span>
                                     <span className="text-[#9198a1] font-medium"><span className="text-[#f0f6fc]">1</span> Branch</span>
                                 </Link>
-                                <span className="flex items-center">
+                                <Link to={`/melihkostk/${name}/tags`} className="flex px-1 h-7.5 rounded-md items-center cursor-pointer hover:bg-[#656c7633] transition-colors duration-300 ease-in-out">
                                     <span>
                                         <svg aria-hidden="true" focusable="false" className="octicon octicon-tag mr-2" viewBox="0 0 16 16" width="16" height="16" fill="#9198a1" style={{ verticalAlign: "text-bottom" }}>
                                             <path d="M1 7.775V2.75C1 1.784 1.784 1 2.75 1h5.025c.464 0 .91.184 1.238.513l6.25 6.25a1.75 1.75 0 0 1 0 2.474l-5.026 5.026a1.75 1.75 0 0 1-2.474 0l-6.25-6.25A1.752 1.752 0 0 1 1 7.775Zm1.5 0c0 .066.026.13.073.177l6.25 6.25a.25.25 0 0 0 .354 0l5.025-5.025a.25.25 0 0 0 0-.354l-6.25-6.25a.25.25 0 0 0-.177-.073H2.75a.25.25 0 0 0-.25.25ZM6 5a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z" />
                                         </svg>
                                     </span>
                                     <span className="text-[#9198a1] font-medium"><span className="text-[#f0f6fc]">0</span> Tags</span>
-                                </span>
+                                </Link>
                             </div>
                             <div className="flex gap-2">
                                 <input className="rounded-md border border-[#3d444d] text-[#f0f6fc] px-2" type="text" placeholder="Go to file" />
