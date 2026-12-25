@@ -6,6 +6,7 @@ import { getBranches, getCommits, getFiles, getReadMe } from "../services/profil
 import { BranchMenu } from "../components/BranchMenu";
 import { FileMenu } from "../components/FileMenu";
 import { CodeMenu } from "../components/CodeMenu";
+import { FileSearch } from "../components/FileSearch";
 
 export function RepositoryDetail() {
 
@@ -38,6 +39,8 @@ export function RepositoryDetail() {
     const [branchShown, setBranchShown] = useState(false);
     const [fileShown, setFileShown] = useState(false);
     const [codeShown, setCodeShown] = useState(false);
+
+    const [q, setQ] = useState("");
 
     return (
         <div className="flex flex-col items-center bg-[#0d1117] min-h-screen">
@@ -98,8 +101,11 @@ export function RepositoryDetail() {
                                     <span className="text-[#9198a1] font-medium"><span className="text-[#f0f6fc]">0</span> Tags</span>
                                 </Link>
                             </div>
-                            <div className="flex gap-2">
-                                <input className="rounded-md border border-[#3d444d] text-[#f0f6fc] px-2" type="text" placeholder="Go to file" />
+                            <div className="flex items-center gap-2">
+                                <div className="relative h-8">
+                                    <input value={q} onChange={(e) => setQ(e.target.value)} className="rounded-md h-full border border-[#3d444d] text-[#f0f6fc] px-2" type="text" placeholder="Go to file" />
+                                    {q && <FileSearch files={files} q={q} />}
+                                </div>
                                 <div className="relative">
                                     <button onClick={() => setFileShown(prev => !prev)} className="flex cursor-pointer items-center bg-[#212830] px-2 rounded-md border border-[#3d444d] h-8">
                                         <span className="text-sm text-[#f0f6fc] font-medium">Add file</span>
