@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 
-export function Header({repos}) {
+export function Header({repos , page}) {
     return (
         <div className="bg-black flex flex-col w-full">
             <div className="flex items-center">
@@ -69,7 +69,7 @@ export function Header({repos}) {
                     </button>
                 </div>
             </div>
-            <div className="flex items-center font-normal text-white text-sm gap-2 border-b border-[#3d444d] pt-2 px-4">
+            {page != "not-found" && <div className="flex items-center font-normal text-white text-sm gap-2 border-b border-[#3d444d] pt-2 px-4">
                 <div>
                     <Link className="py-1.5 rounded-md px-2 flex items-center mb-2 gap-2 hover:bg-[#656c7633] transition-colors duration-300 ease-in-out" to={"/"} href="">
                         <svg viewBox="0 0 16 16" width="16" height="16" fill="#9198a1" aria-hidden="true">
@@ -79,7 +79,7 @@ export function Header({repos}) {
                     </Link>
                 </div>
                 <div>
-                    <Link className="py-1.5 rounded-md px-2 flex items-center mb-2 gap-2 hover:bg-[#656c7633] transition-colors duration-300 ease-in-out" to={"/repo"} href="">
+                    <Link className="py-1.5 rounded-md px-2 flex items-center mb-2 gap-2 hover:bg-[#656c7633] transition-colors duration-300 ease-in-out" to={"/melihkostk"} href="">
                         <svg viewBox="0 0 16 16" width="16" height="16" fill="#9198a1" aria-hidden="true">
                             <path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z" />
                         </svg>
@@ -103,7 +103,7 @@ export function Header({repos}) {
                         Stars
                     </Link>
                 </div>
-            </div>
+            </div>}
         </div>
     )
 }

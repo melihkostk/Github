@@ -9,6 +9,7 @@ import { Commits } from './pages/Commits'
 import { Branches } from './pages/Branches'
 import { FileDetail } from './pages/FileDetail'
 import { Tags } from './pages/Tags'
+import { NotFound } from './pages/NotFound'
 
 function App() {
 
@@ -17,7 +18,7 @@ function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Profile />}></Route>
-          <Route path="/repo" element={<Repositories />}></Route>
+          <Route path="/melihkostk" element={<Repositories />}></Route>
           <Route path='/packages' element={<Packages />}></Route>
           <Route path='/stars' element={<Stars />}></Route>
           <Route path='/melihkostk/:name' element={<RepositoryDetail />}></Route>
@@ -25,6 +26,7 @@ function App() {
           <Route path='/melihkostk/:name/branches' element={<Branches />}></Route>
           <Route path='/melihkostk/:name/tags' element={<Tags />}></Route>
           <Route path='/melihkostk/:name/blob/main/:file' element={<FileDetail />}></Route>
+          <Route path='*' element={<NotFound />}></Route>
         </Routes>
       </BrowserRouter>
     </>
