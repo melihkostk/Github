@@ -16,6 +16,8 @@ export function Branches() {
         getBranches(name).then(setBranches);
     }, [name])
 
+    const [q, setQ] = useState("");
+
     return (
         <div className="flex flex-col items-center bg-[#0d1117] min-h-screen">
             <Header />
@@ -29,7 +31,7 @@ export function Branches() {
                         </div>
                         <div className="w-full max-w-7xl px-6 pt-2 pb-6">
                             <div className="mb-4">
-                                <input className="w-full text-[#f0f6fc] border text-sm px-3 border-[#3d444d] h-8 rounded-md" type="text" placeholder="Search branches..." />
+                                <input value={q} onChange={(e) => setQ(e.target.value)} className="w-full text-[#f0f6fc] border text-sm px-3 border-[#3d444d] h-8 rounded-md" type="text" placeholder="Search branches..." />
                             </div>
                             <div>
                                 <h2 className="text-sm text-[#f0f6fc] font-medium">Default</h2>
@@ -45,7 +47,7 @@ export function Branches() {
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        {branches.map(item => (
+                                        {branches.filter(item => item.name.toLowerCase().includes(q.toLowerCase())).map(item => (
                                             <BranchCard key={item.commit.sha} name={item.name} />
                                         ))}
                                     </tbody>
