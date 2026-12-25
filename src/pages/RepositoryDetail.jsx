@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { getBranches, getCommits, getFiles, getReadMe } from "../services/profile";
 import { BranchMenu } from "../components/BranchMenu";
 import { FileMenu } from "../components/FileMenu";
+import { CodeMenu } from "../components/CodeMenu";
 
 export function RepositoryDetail() {
 
@@ -36,6 +37,7 @@ export function RepositoryDetail() {
 
     const [branchShown, setBranchShown] = useState(false);
     const [fileShown, setFileShown] = useState(false);
+    const [codeShown, setCodeShown] = useState(false);
 
     return (
         <div className="flex flex-col items-center bg-[#0d1117] min-h-screen">
@@ -99,29 +101,32 @@ export function RepositoryDetail() {
                             <div className="flex gap-2">
                                 <input className="rounded-md border border-[#3d444d] text-[#f0f6fc] px-2" type="text" placeholder="Go to file" />
                                 <div className="relative">
-                                <button onClick={() => setFileShown(prev => !prev)} className="flex cursor-pointer items-center bg-[#212830] px-2 rounded-md border border-[#3d444d] h-8">
-                                    <span className="text-sm text-[#f0f6fc] font-medium">Add file</span>
-                                    <span className="ml-2">
-                                        <svg aria-hidden="true" focusable="false" className="octicon octicon-triangle-down" viewBox="0 0 16 16" width="16" height="16" fill="#9198a1" style={{ verticalAlign: "text-bottom" }}>
-                                            <path d="m4.427 7.427 3.396 3.396a.25.25 0 0 0 .354 0l3.396-3.396A.25.25 0 0 0 11.396 7H4.604a.25.25 0 0 0-.177.427Z" />
-                                        </svg>
-                                    </span>
-                                </button>
+                                    <button onClick={() => setFileShown(prev => !prev)} className="flex cursor-pointer items-center bg-[#212830] px-2 rounded-md border border-[#3d444d] h-8">
+                                        <span className="text-sm text-[#f0f6fc] font-medium">Add file</span>
+                                        <span className="ml-2">
+                                            <svg aria-hidden="true" focusable="false" className="octicon octicon-triangle-down" viewBox="0 0 16 16" width="16" height="16" fill="#9198a1" style={{ verticalAlign: "text-bottom" }}>
+                                                <path d="m4.427 7.427 3.396 3.396a.25.25 0 0 0 .354 0l3.396-3.396A.25.25 0 0 0 11.396 7H4.604a.25.25 0 0 0-.177.427Z" />
+                                            </svg>
+                                        </span>
+                                    </button>
                                     {fileShown && <FileMenu />}
                                 </div>
-                                <button className="flex items-center bg-[#238636] px-2 rounded-md border border-[#238636] h-8">
-                                    <span className="prc-Button-Visual-YNt2F mr-2 prc-Button-LeadingVisual-UySKu prc-Button-VisualWrap-E4cnq">
-                                        <svg aria-hidden="true" focusable="false" className="octicon octicon-code hide-sm" viewBox="0 0 16 16" width="16" height="16" fill="#f0f6fc" style={{ verticalAlign: "text-bottom" }}>
-                                            <path d="m11.28 3.22 4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L13.94 8l-3.72-3.72a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215Zm-6.56 0a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L2.06 8l3.72 3.72a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L.47 8.53a.75.75 0 0 1 0-1.06Z" />
-                                        </svg>
-                                    </span>
-                                    <span className="text-sm text-[#f0f6fc] font-medium">Code</span>
-                                    <span className="ml-2">
-                                        <svg aria-hidden="true" focusable="false" className="octicon octicon-triangle-down" viewBox="0 0 16 16" width="16" height="16" fill="#f0f6fc" style={{ verticalAlign: "text-bottom" }}>
-                                            <path d="m4.427 7.427 3.396 3.396a.25.25 0 0 0 .354 0l3.396-3.396A.25.25 0 0 0 11.396 7H4.604a.25.25 0 0 0-.177.427Z" />
-                                        </svg>
-                                    </span>
-                                </button>
+                                <div className="relative">
+                                    <button onClick={() => setCodeShown(prev => !prev)} className="flex cursor-pointer items-center bg-[#238636] px-2 rounded-md border border-[#238636] h-8">
+                                        <span className="prc-Button-Visual-YNt2F mr-2 prc-Button-LeadingVisual-UySKu prc-Button-VisualWrap-E4cnq">
+                                            <svg aria-hidden="true" focusable="false" className="octicon octicon-code hide-sm" viewBox="0 0 16 16" width="16" height="16" fill="#f0f6fc" style={{ verticalAlign: "text-bottom" }}>
+                                                <path d="m11.28 3.22 4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L13.94 8l-3.72-3.72a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215Zm-6.56 0a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L2.06 8l3.72 3.72a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L.47 8.53a.75.75 0 0 1 0-1.06Z" />
+                                            </svg>
+                                        </span>
+                                        <span className="text-sm text-[#f0f6fc] font-medium">Code</span>
+                                        <span className="ml-2">
+                                            <svg aria-hidden="true" focusable="false" className="octicon octicon-triangle-down" viewBox="0 0 16 16" width="16" height="16" fill="#f0f6fc" style={{ verticalAlign: "text-bottom" }}>
+                                                <path d="m4.427 7.427 3.396 3.396a.25.25 0 0 0 .354 0l3.396-3.396A.25.25 0 0 0 11.396 7H4.604a.25.25 0 0 0-.177.427Z" />
+                                            </svg>
+                                        </span>
+                                    </button>
+                                    {codeShown && <CodeMenu name={name} />}
+                                </div>
                             </div>
                         </div>
                         <div>
