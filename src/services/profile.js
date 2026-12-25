@@ -29,3 +29,8 @@ export const getBranches = async (name) => {
     const response = await api.get(`/repos/melihkostk/${name}/branches`);
     return response.data;
 }
+
+export const viewFile = async (name, file) => {
+    const response = await api.get(`/repos/melihkostk/${name}/contents/${file}`);
+    return response.data;
+}

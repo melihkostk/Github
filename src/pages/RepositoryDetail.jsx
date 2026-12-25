@@ -20,7 +20,7 @@ export function RepositoryDetail() {
         getReadMe(name).then(setReadme)
     }, [name])
 
-    const [commits , setCommits] = useState([]);
+    const [commits, setCommits] = useState([]);
 
     useEffect(() => {
         getCommits(name).then(setCommits);
@@ -109,7 +109,7 @@ export function RepositoryDetail() {
                         </div>
                         <div>
                             <div className="border border-[#3d444d] rounded-md">
-                                <div className="flex items-center p-3 justify-between bg-[#151b23] rounded-t-md">
+                                <div className="flex items-center p-3 border-b border-[#3d444d] justify-between bg-[#151b23] rounded-t-md">
                                     <div className="flex items-center">
                                         <img data-component="Avatar" className="mr-2 shrink-0 prc-Avatar-Avatar-0xaUi rounded-full" alt="melihkostk" width={24} height={24} style={{ "--avatarSize-regular": "24px" }} src="https://avatars.githubusercontent.com/u/121607793?s=60&v=4" data-testid="github-avatar" />
                                         <p className="mr-2 text-sm text-[#f0f6fc] font-medium">melihkostk</p>
@@ -130,8 +130,9 @@ export function RepositoryDetail() {
                                     {files.map(item => (
                                         <FileCard
                                             key={item.id}
-                                            name={item.name}
+                                            fileName={item.name}
                                             type={item.type}
+                                            name={name}
                                         />
                                     ))}
                                 </div>
@@ -156,9 +157,12 @@ export function RepositoryDetail() {
                                 </div>
                             </div>
                             <div className="p-8 text-[#f0f6fc]">
-                                {readme?.content
-                                    ? atob(readme.content.replace(/\n/g, ''))
-                                    : 'Loading README...'}
+                                <pre>
+                                    <code className="text-wrap">{readme?.content
+                                        ? atob(readme.content.replace(/\n/g, ''))
+                                        : 'Loading README...'}
+                                    </code>
+                                </pre>
                             </div>
                         </div>
                     </div>

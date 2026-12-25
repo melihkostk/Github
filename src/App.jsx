@@ -7,6 +7,7 @@ import { Stars } from './pages/Stars'
 import { RepositoryDetail } from './pages/RepositoryDetail'
 import { Commits } from './pages/Commits'
 import { Branches } from './pages/Branches'
+import { FileDetail } from './pages/FileDetail'
 
 function App() {
 
@@ -21,6 +22,7 @@ function App() {
           <Route path='/melihkostk/:name' element={<RepositoryDetail />}></Route>
           <Route path='/melihkostk/:name/commits/main' element={<Commits />}></Route>
           <Route path='/melihkostk/:name/branches' element={<Branches />}></Route>
+          <Route path='/melihkostk/:name/blob/main/:file' element={<FileDetail />}></Route>
         </Routes>
       </BrowserRouter>
     </>
