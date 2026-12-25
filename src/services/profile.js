@@ -34,3 +34,8 @@ export const viewFile = async (name, file) => {
     const response = await api.get(`/repos/melihkostk/${name}/contents/${file}`);
     return response.data;
 }
+
+export const getLanguages = async (name) => {
+    const response = await api.get(`/repos/melihkostk/${name}/languages`);
+    return response.data;
+}

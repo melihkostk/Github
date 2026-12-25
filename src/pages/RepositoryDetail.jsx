@@ -2,7 +2,7 @@ import { Link, useParams } from "react-router"
 import { Header } from "../components/Header"
 import { FileCard } from "../components/FileCard";
 import { useEffect, useState } from "react";
-import { getBranches, getCommits, getFiles, getReadMe } from "../services/profile";
+import { getBranches, getCommits, getFiles, getLanguages, getReadMe } from "../services/profile";
 import { BranchMenu } from "../components/BranchMenu";
 import { FileMenu } from "../components/FileMenu";
 import { CodeMenu } from "../components/CodeMenu";
@@ -41,6 +41,12 @@ export function RepositoryDetail() {
     const [codeShown, setCodeShown] = useState(false);
 
     const [q, setQ] = useState("");
+
+    const [languages, setLanguages] = useState([]);
+
+    useEffect(() => {
+        getLanguages(name).then(setLanguages);
+    }, [name])
 
     return (
         <div className="flex flex-col items-center bg-[#0d1117] min-h-screen">
@@ -263,6 +269,16 @@ export function RepositoryDetail() {
                     <div className="py-4">
                         <h2 className="mb-2 text-xl text-[#f0f6fc]">Languages</h2>
                         <div className="w-full rounded-full h-2 bg-[#f1e05a]"></div>
+                        <div className="flex items-center text-xs font-medium gap-2 mt-2 text-[#f0f6fc]">
+                            {Object.entries(languages).map(([name, bytes], _, all) => {
+                                const total = all.reduce((sum, [, b]) => sum + b, 0);
+                                return (
+                                    <p key={name}>
+                                        {name} {((bytes / total) * 100).toFixed(1)}%
+                                    </p>
+                                );
+                            })}
+                        </div>
                     </div>
                 </div>
             </div>
