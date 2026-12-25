@@ -39,3 +39,8 @@ export const getLanguages = async (name) => {
     const response = await api.get(`/repos/melihkostk/${name}/languages`);
     return response.data;
 }
+
+export const getTree = async (name, file) => {
+    const response = await api.get(`/repos/melihkostk/${name}/git/trees/HEAD:${file}`);
+    return response.data;
+};

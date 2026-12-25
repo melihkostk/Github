@@ -10,6 +10,7 @@ import { Branches } from './pages/Branches'
 import { FileDetail } from './pages/FileDetail'
 import { Tags } from './pages/Tags'
 import { NotFound } from './pages/NotFound'
+import { FileTree } from './pages/FileTree'
 
 function App() {
 
@@ -26,6 +27,7 @@ function App() {
           <Route path='/melihkostk/:name/branches' element={<Branches />}></Route>
           <Route path='/melihkostk/:name/tags' element={<Tags />}></Route>
           <Route path='/melihkostk/:name/blob/main/:file' element={<FileDetail />}></Route>
+          <Route path="/melihkostk/:name/tree/main/:file" element={<FileTree />}></Route>
           <Route path='*' element={<NotFound />}></Route>
         </Routes>
       </BrowserRouter>
