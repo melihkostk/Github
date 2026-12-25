@@ -2,7 +2,8 @@ import { Link, useParams } from "react-router"
 import { Header } from "../components/Header"
 import { FileCard } from "../components/FileCard";
 import { useEffect, useState } from "react";
-import { getCommits, getFiles, getReadMe } from "../services/profile";
+import { getBranches, getCommits, getFiles, getReadMe } from "../services/profile";
+import { BranchMenu } from "../components/BranchMenu";
 
 export function RepositoryDetail() {
 
@@ -25,6 +26,14 @@ export function RepositoryDetail() {
     useEffect(() => {
         getCommits(name).then(setCommits);
     }, [name])
+
+    const [branches, setBranches] = useState([]);
+
+    useEffect(() => {
+        getBranches(name).then(setBranches);
+    }, [name])
+
+    const [branchShown , setBranchShown] = useState(false);
 
     return (
         <div className="flex flex-col items-center bg-[#0d1117] min-h-screen">
@@ -52,19 +61,22 @@ export function RepositoryDetail() {
                 <div className="w-[75%]">
                     <div className="p-4">
                         <div className="pt-2 pb-4 flex justify-between items-center">
-                            <div className="flex gap-2">
-                                <button className="flex items-center bg-[#212830] px-2 rounded-md border border-[#3d444d] h-8">
-                                    <svg aria-hidden="true" focusable="false" className="octicon octicon-git-branch mr-2" viewBox="0 0 16 16" width="16" height="16" fill="#9198a1" style={{ verticalAlign: "text-bottom" }}>
-                                        <path d="M9.5 3.25a2.25 2.25 0 1 1 3 2.122V6A2.5 2.5 0 0 1 10 8.5H6a1 1 0 0 0-1 1v1.128a2.251 2.251 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.5 0v1.836A2.493 2.493 0 0 1 6 7h4a1 1 0 0 0 1-1v-.628A2.25 2.25 0 0 1 9.5 3.25Zm-6 0a.75.75 0 1 0 1.5 0 .75.75 0 0 0-1.5 0Zm8.25-.75a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5ZM4.25 12a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Z"
-                                        />
-                                    </svg>
-                                    <span className="text-[#f0f6fc] text-sm font-medium">main</span>
-                                    <span className="ml-2">
-                                        <svg aria-hidden="true" focusable="false" className="octicon octicon-triangle-down" viewBox="0 0 16 16" width="16" height="16" fill="#9198a1" style={{ verticalAlign: "text-bottom" }}>
-                                            <path d="m4.427 7.427 3.396 3.396a.25.25 0 0 0 .354 0l3.396-3.396A.25.25 0 0 0 11.396 7H4.604a.25.25 0 0 0-.177.427Z" />
+                            <div className="flex gap-2 relative" >
+                                <div>
+                                    <button onClick={() => setBranchShown(true)} className="flex cursor-pointer items-center bg-[#212830] px-2 rounded-md border border-[#3d444d] h-8">
+                                        <svg aria-hidden="true" focusable="false" className="octicon octicon-git-branch mr-2" viewBox="0 0 16 16" width="16" height="16" fill="#9198a1" style={{ verticalAlign: "text-bottom" }}>
+                                            <path d="M9.5 3.25a2.25 2.25 0 1 1 3 2.122V6A2.5 2.5 0 0 1 10 8.5H6a1 1 0 0 0-1 1v1.128a2.251 2.251 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.5 0v1.836A2.493 2.493 0 0 1 6 7h4a1 1 0 0 0 1-1v-.628A2.25 2.25 0 0 1 9.5 3.25Zm-6 0a.75.75 0 1 0 1.5 0 .75.75 0 0 0-1.5 0Zm8.25-.75a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5ZM4.25 12a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Z"
+                                            />
                                         </svg>
-                                    </span>
-                                </button>
+                                        <span className="text-[#f0f6fc] text-sm font-medium">main</span>
+                                        <span className="ml-2">
+                                            <svg aria-hidden="true" focusable="false" className="octicon octicon-triangle-down" viewBox="0 0 16 16" width="16" height="16" fill="#9198a1" style={{ verticalAlign: "text-bottom" }}>
+                                                <path d="m4.427 7.427 3.396 3.396a.25.25 0 0 0 .354 0l3.396-3.396A.25.25 0 0 0 11.396 7H4.604a.25.25 0 0 0-.177.427Z" />
+                                            </svg>
+                                        </span>
+                                    </button>
+                                    {branchShown && <BranchMenu branches={branches} setBranchShown={setBranchShown} />}
+                                </div>
                                 <Link to={`/melihkostk/${name}/branches`} className="flex px-1 h-7.5 rounded-md items-center cursor-pointer hover:bg-[#656c7633] transition-colors duration-300 ease-in-out">
                                     <span>
                                         <svg aria-hidden="true" focusable="false" className="octicon octicon-git-branch mr-2" viewBox="0 0 16 16" width="16" height="16" fill="#9198a1" style={{ verticalAlign: "text-bottom" }}>
