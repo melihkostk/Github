@@ -5,6 +5,7 @@ import { Repo } from "../components/Repo";
 import { User } from "../components/User";
 import { getRepo } from "../services/profile";
 import { LanguagesMenu } from "../components/LanguagesMenu";
+import { TypeMenu } from "../components/TypeMenu";
 
 export function Repositories() {
 
@@ -17,6 +18,7 @@ export function Repositories() {
     const [q , setQ] = useState("");
 
     const [languagesShown, setLanguagesShown] = useState(false);
+    const [typeMenuShown, setTypeMenuShown] = useState(false);
 
     return (
         <div className="flex flex-col items-center bg-[#0d1117] min-h-screen">
@@ -30,7 +32,10 @@ export function Repositories() {
                                 <input value={q} onChange={(e) => setQ(e.target.value)} className="border focus:outline-none focus:ring-0 focus:border-[#f0f6fc] text-[#f0f6fc] font-light px-3 py-1.25 w-full h-full bg-[#0d1117] appearance-none border-[#3d444d] rounded-md" type="text" placeholder="Find a repository..." />
                             </div>
                             <div className="flex gap-2">
-                                <button className="py-1.25 cursor-pointer hover:bg-[#262c36] transition-colors duration-100 ease-in-out px-4 text-sm font-medium border border-[#3d444d] bg-[#212830] text-[#f0f6fc] rounded-md">Type</button>
+                                <div className="relative">
+                                    <button onClick={() => setTypeMenuShown(prev => !prev)} className="py-1.25 cursor-pointer hover:bg-[#262c36] transition-colors duration-100 ease-in-out px-4 text-sm font-medium border border-[#3d444d] bg-[#212830] text-[#f0f6fc] rounded-md">Type</button>
+                                    <TypeMenu typeMenuShown={typeMenuShown} setTypeMenuShown={setTypeMenuShown} />
+                                </div>
                                 <div className="relative">
                                     <button onClick={() => setLanguagesShown(prev => !prev)}  className="py-1.25 cursor-pointer hover:bg-[#262c36] transition-colors duration-100 ease-in-out px-4 text-sm font-medium border border-[#3d444d] bg-[#212830] text-[#f0f6fc] rounded-md">Language</button>
                                     <LanguagesMenu setLanguagesShown={setLanguagesShown} languagesShown={languagesShown} repos={repos} />
