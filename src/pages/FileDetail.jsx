@@ -5,7 +5,7 @@ import { viewFile } from "../services/profile";
 
 export function FileDetail() {
 
-    const { name, file } = useParams();
+    const { name, "*": file } = useParams();
 
     const [fileDetail, setFileDetail] = useState([])
 

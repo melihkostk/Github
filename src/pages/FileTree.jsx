@@ -6,7 +6,7 @@ import { getTree } from "../services/profile";
 
 export function FileTree() {
 
-    const {name, file} = useParams();
+    const {name, "*": file} = useParams();
 
     const [treeFile, setTreeFile] = useState([]);
 
@@ -64,7 +64,7 @@ export function FileTree() {
                     </div>
                     <div>
                         {treeFile?.tree?.map(item => (
-                            <FileCard key={item.sha} fileName={item?.path} name={name} type={item?.type} />
+                            <FileCard key={item.sha} fileName={item?.path} name={name} type={item?.type} path={file} />
                         ))}
                     </div>
                 </div>

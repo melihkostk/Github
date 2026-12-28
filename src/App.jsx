@@ -26,8 +26,8 @@ function App() {
           <Route path='/melihkostk/:name/commits/main' element={<Commits />}></Route>
           <Route path='/melihkostk/:name/branches' element={<Branches />}></Route>
           <Route path='/melihkostk/:name/tags' element={<Tags />}></Route>
-          <Route path='/melihkostk/:name/blob/main/:file' element={<FileDetail />}></Route>
-          <Route path="/melihkostk/:name/tree/main/:file" element={<FileTree />}></Route>
+          <Route path='/melihkostk/:name/blob/main/*' element={<FileDetail />}></Route>
+          <Route path="/melihkostk/:name/tree/main/*" element={<FileTree />}></Route>
           <Route path='*' element={<NotFound />}></Route>
         </Routes>
       </BrowserRouter>
