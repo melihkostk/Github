@@ -7,6 +7,7 @@ import { getRepo } from "../services/profile";
 import { LanguagesMenu } from "../components/LanguagesMenu";
 import { TypeMenu } from "../components/TypeMenu";
 import { SortMenu } from "../components/SortMenu";
+import { useSearchParams } from "react-router";
 
 export function Repositories() {
 
@@ -16,11 +17,15 @@ export function Repositories() {
         getRepo("melihkostk").then(setRepos)
     }, [])
 
-    const [q , setQ] = useState("");
+    const [q, setQ] = useState("");
 
     const [languagesShown, setLanguagesShown] = useState(false);
     const [typeMenuShown, setTypeMenuShown] = useState(false);
     const [sortMenuShown, setSortMenuShown] = useState(false);
+
+    const [searchParams] = useSearchParams();
+    const language = searchParams.get("language")
+    
 
     return (
         <div className="flex flex-col items-center bg-[#0d1117] min-h-screen">
@@ -39,12 +44,12 @@ export function Repositories() {
                                     <TypeMenu typeMenuShown={typeMenuShown} setTypeMenuShown={setTypeMenuShown} />
                                 </div>
                                 <div className="relative">
-                                    <button onClick={() => setLanguagesShown(prev => !prev)}  className="py-1.25 cursor-pointer hover:bg-[#262c36] transition-colors duration-100 ease-in-out px-4 text-sm font-medium border border-[#3d444d] bg-[#212830] text-[#f0f6fc] rounded-md">Language</button>
+                                    <button onClick={() => setLanguagesShown(prev => !prev)} className="py-1.25 cursor-pointer hover:bg-[#262c36] transition-colors duration-100 ease-in-out px-4 text-sm font-medium border border-[#3d444d] bg-[#212830] text-[#f0f6fc] rounded-md">Language</button>
                                     <LanguagesMenu setLanguagesShown={setLanguagesShown} languagesShown={languagesShown} repos={repos} />
                                 </div>
                                 <div className="relative">
-                                     <button onClick={() => setSortMenuShown(prev => !prev)} className="py-1.25 cursor-pointer hover:bg-[#262c36] transition-colors duration-100 ease-in-out px-4 text-sm font-medium border border-[#3d444d] bg-[#212830] text-[#f0f6fc] rounded-md">Sort</button>
-                                     <SortMenu sortMenuShown={sortMenuShown} setSortMenuShown={setSortMenuShown} />
+                                    <button onClick={() => setSortMenuShown(prev => !prev)} className="py-1.25 cursor-pointer hover:bg-[#262c36] transition-colors duration-100 ease-in-out px-4 text-sm font-medium border border-[#3d444d] bg-[#212830] text-[#f0f6fc] rounded-md">Sort</button>
+                                    <SortMenu sortMenuShown={sortMenuShown} setSortMenuShown={setSortMenuShown} />
                                 </div>
                             </div>
                             <div>
@@ -52,7 +57,7 @@ export function Repositories() {
                             </div>
                         </div>
                         <div>
-                            {repos.filter(item => item.name.toLowerCase().includes(q.toLowerCase())).map(item => (
+                            {repos.filter(item => !language || item.language === language).map(item => (
                                 <Repo
                                     key={item?.id}
                                     name={item?.name}
