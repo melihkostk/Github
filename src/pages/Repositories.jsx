@@ -25,7 +25,7 @@ export function Repositories() {
 
     const [searchParams] = useSearchParams();
     const language = searchParams.get("language")
-    
+
 
     return (
         <div className="flex flex-col items-center bg-[#0d1117] min-h-screen">

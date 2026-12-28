@@ -44,3 +44,8 @@ export const getTree = async (name, file) => {
     const response = await api.get(`/repos/melihkostk/${name}/git/trees/HEAD:${file}`);
     return response.data;
 };
+
+export const starRepo = async (name) => {
+  const response = await api.put(`/user/starred/melihkostk/${name}`);
+  return response.status; // 204 = starred
+};
