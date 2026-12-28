@@ -38,9 +38,10 @@ export function Repositories() {
                         <div>
                             {repos.filter(item => item.name.toLowerCase().includes(q.toLowerCase())).map(item => (
                                 <Repo
-                                    key={item.id}
-                                    name={item.name}
-                                    language={item.language}
+                                    key={item?.id}
+                                    name={item?.name}
+                                    language={item?.language}
+                                    star={item?.stargazers_count}
                                 />
                             ))}
                         </div>
