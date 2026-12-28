@@ -4,6 +4,7 @@ import { Header } from "../components/Header"
 import { User } from "../components/User"
 import { getLiked } from "../services/profile"
 import { Repo } from "../components/Repo"
+import { useSearchParams } from "react-router"
 
 export function Stars() {
 
@@ -12,6 +13,11 @@ export function Stars() {
     useEffect(() => {
         getLiked("melihkostk").then(setLiked);
     }, [])
+
+    const [q, setQ] = useState("");
+
+    const [searchParams] = useSearchParams();
+    const param = searchParams.get("q");
 
     return (
         <div className="flex flex-col items-center bg-[#0d1117] min-h-screen">
@@ -26,7 +32,7 @@ export function Stars() {
                                 <button className="bg-[#212830] mr-2 flex items-center rounded-md px-3 text-sm text-white h-8 font-medium border border-[#3d444d]">
                                     <span>Sort</span>
                                     <span className="ml-1">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down preview-icon"><path d="m6 9 6 6 6-6" /></svg>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-chevron-down preview-icon"><path d="m6 9 6 6 6-6" /></svg>
                                     </span>
                                 </button>
                                 <button className="bg-[#238636] rounded-md px-3 text-sm text-white h-8 font-medium">
@@ -45,10 +51,10 @@ export function Stars() {
                         <div className="mt-8">
                             <h2 className="text-xl text-[#f0f6fc] font-light">Stars</h2>
                             <div className="flex justify-between items-center mt-4">
-                                <div className="flex flex-1 gap-2">
-                                    <input className="flex-1 border text-sm text-[#9198a1] pt-1.25 pr-2 pb-1.25 pl-8 border-[#3d444d] rounded-md" type="text" placeholder="Search stars" />
+                                <form method="get" action={`/stars?q=${q}`} className="flex flex-1 gap-2">
+                                    <input name="q" value={q} onChange={(e) => setQ(e.target.value)} className="flex-1 border text-sm text-[#9198a1] pt-1.25 pr-2 pb-1.25 pl-8 border-[#3d444d] rounded-md" type="text" placeholder="Search stars" />
                                     <button className="bg-[#212830] mr-2 flex items-center rounded-md px-3 text-sm text-white h-8 font-medium border border-[#3d444d]">Search</button>
-                                </div>
+                                </form>
                                 <div className="flex flex-1 justify-end">
                                     <button className="bg-[#212830] flex items-center rounded-md px-3 text-sm text-white h-8 font-medium border border-[#3d444d]">
                                         Type: All
@@ -61,7 +67,7 @@ export function Stars() {
                         </div>
                         {liked?.length > 0 ?
                             <div>
-                                {liked?.map(item => (
+                                {liked?.filter(item => !param || item.name.toLowerCase().includes(param.toLowerCase())).map(item => (
                                     <Repo
                                         key={item?.id}
                                         name={item?.name}
