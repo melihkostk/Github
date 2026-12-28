@@ -6,6 +6,7 @@ import { User } from "../components/User";
 import { getRepo } from "../services/profile";
 import { LanguagesMenu } from "../components/LanguagesMenu";
 import { TypeMenu } from "../components/TypeMenu";
+import { SortMenu } from "../components/SortMenu";
 
 export function Repositories() {
 
@@ -19,6 +20,7 @@ export function Repositories() {
 
     const [languagesShown, setLanguagesShown] = useState(false);
     const [typeMenuShown, setTypeMenuShown] = useState(false);
+    const [sortMenuShown, setSortMenuShown] = useState(false);
 
     return (
         <div className="flex flex-col items-center bg-[#0d1117] min-h-screen">
@@ -40,7 +42,10 @@ export function Repositories() {
                                     <button onClick={() => setLanguagesShown(prev => !prev)}  className="py-1.25 cursor-pointer hover:bg-[#262c36] transition-colors duration-100 ease-in-out px-4 text-sm font-medium border border-[#3d444d] bg-[#212830] text-[#f0f6fc] rounded-md">Language</button>
                                     <LanguagesMenu setLanguagesShown={setLanguagesShown} languagesShown={languagesShown} repos={repos} />
                                 </div>
-                                <button className="py-1.25 cursor-pointer hover:bg-[#262c36] transition-colors duration-100 ease-in-out px-4 text-sm font-medium border border-[#3d444d] bg-[#212830] text-[#f0f6fc] rounded-md">Sort</button>
+                                <div className="relative">
+                                     <button onClick={() => setSortMenuShown(prev => !prev)} className="py-1.25 cursor-pointer hover:bg-[#262c36] transition-colors duration-100 ease-in-out px-4 text-sm font-medium border border-[#3d444d] bg-[#212830] text-[#f0f6fc] rounded-md">Sort</button>
+                                     <SortMenu sortMenuShown={sortMenuShown} setSortMenuShown={setSortMenuShown} />
+                                </div>
                             </div>
                             <div>
                                 <button className="bg-[#238636] min-h-8 cursor-pointer hover:bg-[#29903b] transition-colors duration-100 ease-in-out py-1.25 px-4 text-sm font-semibold text-[#f0f6fc] rounded-md">New</button>
