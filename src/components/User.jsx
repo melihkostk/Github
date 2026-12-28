@@ -7,7 +7,7 @@ export function User() {
 
     function handleEditUser(e){
         e.preventDefault();
-        updateProfile(name)
+        updateProfile(name).finally(() => setEditShown(false))
     }
 
     const [name, setName] = useState("");

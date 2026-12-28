@@ -50,6 +50,11 @@ export const starRepo = async (name) => {
     return response.status;
 };
 
+export const unstarRepo = async (name) => {
+    const response = await api.delete(`/user/starred/melihkostk/${name}`);
+    return response.status;
+};
+
 export const updateProfile = async (name, bio, company, location, blog, twitter_username, email) => {
     const response = await api.patch("/user", {
         name,
