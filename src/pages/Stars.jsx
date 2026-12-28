@@ -59,13 +59,14 @@ export function Stars() {
                                 </div>
                             </div>
                         </div>
-                        {liked.length > 0 ?
+                        {liked?.length > 0 ?
                             <div>
-                                {liked.map(item => (
+                                {liked?.map(item => (
                                     <Repo
-                                        key={item.id}
-                                        name={item.name}
-                                        language={item.language} 
+                                        key={item?.id}
+                                        name={item?.name}
+                                        language={item?.language}
+                                        star={item?.stargazers_count} 
                                     />
                                 ))}
                             </div>

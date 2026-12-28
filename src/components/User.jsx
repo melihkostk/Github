@@ -1,8 +1,16 @@
 import { useState } from "react"
+import { updateProfile } from "../services/profile";
 
 export function User() {
 
     const [editShown, setEditShown] = useState(false);
+
+    function handleEditUser(e){
+        e.preventDefault();
+        updateProfile(name)
+    }
+
+    const [name, setName] = useState("");
 
     return (
         <div className="w-[20%]">
@@ -15,10 +23,10 @@ export function User() {
                 <button onClick={() => setEditShown(true)} className="bg-[#212830] font-medium cursor-pointer hover:border-[#3d444d] hover:bg-[#262c36] transition-colors duration-300 ease-in-out rounded-md text-[#f0f6fc] w-full py-1.25 px-4 border border-[#3d444d]">Edit Profile</button>
             </div>}
             {editShown && <div>
-                <form>
+                <form onSubmit={handleEditUser}>
                     <div className="mb-2">
                         <label className="text-sm mb-1 block text-[#f0f6fc] font-medium">Name</label>
-                        <input className="block text-sm text-[#f0f6fc] w-full px-3 py-1.25 rounded-md border border-[#3d444d] bg-[#0d1117]" type="text" placeholder="Name" />
+                        <input value={name} onChange={(e) => setName(e.target.value)} className="block text-sm text-[#f0f6fc] w-full px-3 py-1.25 rounded-md border border-[#3d444d] bg-[#0d1117]" type="text" placeholder="Name" />
                     </div>
                     <div>
                         <label className="text-sm mb-1 block text-[#f0f6fc] font-medium" htmlFor="">Bio</label>
@@ -66,7 +74,7 @@ export function User() {
                         </div>
                     </div>
                     <div className="my-4">
-                        <button className="text-xs cursor-pointer h-7 bg-[#238636] hover:bg-[#29903b] transition-colors duration-300 ease-in-out border border-[#ffffff26] text-white font-medium px-2 rounded-md">Save</button>
+                        <button type="submit" className="text-xs cursor-pointer h-7 bg-[#238636] hover:bg-[#29903b] transition-colors duration-300 ease-in-out border border-[#ffffff26] text-white font-medium px-2 rounded-md">Save</button>
                         <button onClick={() => setEditShown(false)} className="text-xs hover:bg-[#262c36] transition-colors duration-300 ease-in-out cursor-pointer ml-1 h-7 bg-[#212830] border border-[#3d444d] text-white font-medium px-2 rounded-md">Cancel</button>
                     </div>
                 </form>

@@ -2,7 +2,7 @@ import { api } from "./api";
 
 export const getRepo = async (user) => {
     const response = await api.get(`/users/${user}/repos`);
-    return response.data; 
+    return response.data;
 }
 
 export const getLiked = async (user) => {
@@ -46,6 +46,19 @@ export const getTree = async (name, file) => {
 };
 
 export const starRepo = async (name) => {
-  const response = await api.put(`/user/starred/melihkostk/${name}`);
-  return response.status; // 204 = starred
+    const response = await api.put(`/user/starred/melihkostk/${name}`);
+    return response.status;
 };
+
+export const updateProfile = async (name, bio, company, location, blog, twitter_username, email) => {
+    const response = await api.patch("/user", {
+        name,
+        bio,
+        company,
+        location,
+        blog,
+        twitter_username,
+        email
+    });
+    return response.data;
+}
