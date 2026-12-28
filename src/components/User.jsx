@@ -10,7 +10,7 @@ export function User() {
             {!editShown && <div>
                 <div className="py-4">
                     <p className="text-2xl text-[#F0F6FC]">Melih Kostak</p>
-                    <p className="text-xl text-[#9198a1]">melihkstk</p>
+                    <p className="text-xl text-[#9198a1]">melihkostk</p>
                 </div>
                 <button onClick={() => setEditShown(true)} className="bg-[#212830] font-medium cursor-pointer hover:border-[#3d444d] hover:bg-[#262c36] transition-colors duration-300 ease-in-out rounded-md text-[#f0f6fc] w-full py-1.25 px-4 border border-[#3d444d]">Edit Profile</button>
             </div>}

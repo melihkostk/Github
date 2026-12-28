@@ -63,6 +63,7 @@ export function Repositories() {
                                     name={item?.name}
                                     language={item?.language}
                                     star={item?.stargazers_count}
+                                    updated={item.updated_at}
                                 />
                             ))}
                         </div>
