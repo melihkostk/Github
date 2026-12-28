@@ -18,10 +18,10 @@ export function RepositoryDetail() {
         getFiles(name).then(setFiles)
     }, [name])
 
-    const [readme, setReadme] = useState([]);
+    const [readme, setReadme] = useState(null);
 
     useEffect(() => {
-        getReadMe(name).then(setReadme)
+        getReadMe(name).then(setReadme).catch(() => setReadme(null))
     }, [name])
 
     const [commits, setCommits] = useState([]);
@@ -96,7 +96,7 @@ export function RepositoryDetail() {
                                             <path d="M9.5 3.25a2.25 2.25 0 1 1 3 2.122V6A2.5 2.5 0 0 1 10 8.5H6a1 1 0 0 0-1 1v1.128a2.251 2.251 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.5 0v1.836A2.493 2.493 0 0 1 6 7h4a1 1 0 0 0 1-1v-.628A2.25 2.25 0 0 1 9.5 3.25Zm-6 0a.75.75 0 1 0 1.5 0 .75.75 0 0 0-1.5 0Zm8.25-.75a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5ZM4.25 12a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Z" />
                                         </svg>
                                     </span>
-                                    <span className="text-[#9198a1] font-medium"><span className="text-[#f0f6fc]">1</span> Branch</span>
+                                    <span className="text-[#9198a1] font-medium"><span className="text-[#f0f6fc]">{branches.length}</span> Branch</span>
                                 </Link>
                                 <Link to={`/melihkostk/${name}/tags`} className="flex px-1 h-7.5 rounded-md items-center cursor-pointer hover:bg-[#656c7633] transition-colors duration-300 ease-in-out">
                                     <span>
@@ -190,13 +190,18 @@ export function RepositoryDetail() {
                                     </span>
                                 </div>
                             </div>
-                            <div className="p-8 text-[#f0f6fc]">
-                                <pre>
-                                    <code className="text-wrap">{readme?.content
-                                        ? atob(readme.content.replace(/\n/g, ''))
-                                        : 'Loading README...'}
-                                    </code>
-                                </pre>
+                            <div className={`p-8 text-[#f0f6fc] ${!readme ? "flex items-center justify-center" : "" }`}>
+                                {readme ? <pre>
+                                    <code className="text-wrap">{readme?.content ? atob(readme.content.replace(/\n/g, '')) : ''}</code>
+                                </pre> : <div className="flex flex-col items-center">
+                                        <span className="mb-2">
+                                            <svg viewBox="0 0 24 24" width="32" height="32" fill="#9198a1" aria-hidden="true"><path d="M0 3.75A.75.75 0 0 1 .75 3h7.497c1.566 0 2.945.8 3.751 2.014A4.495 4.495 0 0 1 15.75 3h7.5a.75.75 0 0 1 .75.75v15.063a.752.752 0 0 1-.755.75l-7.682-.052a3 3 0 0 0-2.142.878l-.89.891a.75.75 0 0 1-1.061 0l-.902-.901a2.996 2.996 0 0 0-2.121-.879H.75a.75.75 0 0 1-.75-.75Zm12.75 15.232a4.503 4.503 0 0 1 2.823-.971l6.927.047V4.5h-6.75a3 3 0 0 0-3 3ZM11.247 7.497a3 3 0 0 0-3-2.997H1.5V18h6.947c1.018 0 2.006.346 2.803.98Z"/></svg>
+                                        </span>
+                                        <h2 className="text-base text-[#f0f6fc] mb-1 font-medium">Add a README</h2>
+                                        <p className="text-sm text-[#9198a1]">Help people interested in this repository understand your project.</p>
+                                        <button className="bg-[#238636] hover:bg-[#29903b] transition-colors duration-300 ease-in-out cursor-pointer mt-4 h-8 text-sm text-white font-medium rounded-md px-3">Add a README</button>
+                                    
+                                </div>}
                             </div>
                         </div>
                     </div>

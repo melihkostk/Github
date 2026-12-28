@@ -23,7 +23,7 @@ export function FileDetail() {
             <div className="max-w-[95%] w-full">
                 <div className="flex justify-between items-center mt-4">
                     <div className="flex">
-                        <Link className="text-[#4493f8] hover:underline font-medium text-base ">{name}</Link>
+                        <Link to={`/melihkostk/${name}`} className="text-[#4493f8] hover:underline font-medium text-base ">{name}</Link>
                         <span className="px-2 text-[#9198a1] text-base">/</span>
                         <p className="text-[#f0f6fc] font-medium text-base ">{file}</p>
                     </div>
@@ -55,24 +55,24 @@ export function FileDetail() {
                     <div className="border border-[#3d444d] rounded-md">
                         <div className="text-xs text-[#9198a1] rounded-t-md p-2 bg-[#151b23] border-b border-[#3d444d] flex justify-between items-center">
                             <div>
-                                13 lines (13 loc) · {fileDetail.size} Bytes
+                                13 lines (13 loc) · {fileDetail?.size} Bytes
                             </div>
                             <div className="flex items-center">
-                                <button className="border border-[#3d444d] cursor-pointer h-7 text-[#f0f6fc] hover:bg-[#262c36] transition-colors duration-300 ease-in-out text-xs font-medium rounded-l-md px-2 bg-[#212830]">
+                                <a href={fileDetail?.download_url} className="border flex items-center justify-center border-[#3d444d] cursor-pointer h-7 text-[#f0f6fc] hover:bg-[#262c36] transition-colors duration-300 ease-in-out text-xs font-medium rounded-l-md px-2 bg-[#212830]">
                                     Raw
-                                </button>
+                                </a>
                                 <button title="Copy raw file" className="border border-[#3d444d] cursor-pointer h-7 px-2 hover:bg-[#262c36] transition-colors duration-300 ease-in-out bg-[#212830]">
                                     <svg aria-hidden="true" focusable="false" className="octicon octicon-copy" viewBox="0 0 16 16" width={16} height={16} fill="#9198a1" style={{ verticalAlign: "text-bottom" }}>
                                         <path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z" />
                                         <path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z" />
                                     </svg>
                                 </button>
-                                <button title="Download raw file" className="border border-[#3d444d] cursor-pointer hover:bg-[#262c36] transition-colors duration-300 ease-in-out h-7 rounded-r-md px-2 bg-[#212830]">
+                                <a download={fileDetail?.download_url} href={fileDetail?.download_url} title="Download raw file" className="border flex items-center justify-center border-[#3d444d] cursor-pointer hover:bg-[#262c36] transition-colors duration-300 ease-in-out h-7 rounded-r-md px-2 bg-[#212830]">
                                     <svg aria-hidden="true" focusable="false" className="octicon octicon-download" viewBox="0 0 16 16" width={16} height={16} fill="#9198a1" style={{ verticalAlign: "text-bottom" }}>
                                         <path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14Z" />
                                         <path d="M7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z" />
                                     </svg>
-                                </button>
+                                </a>
                             </div>
                         </div>
                         <div className="p-4">
