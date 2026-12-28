@@ -5,6 +5,12 @@ import { starRepo, unstarRepo } from "../services/profile";
 
 export function Repo({ name, language, star, updated }) {
 
+    const color = {
+        "HTML": "#E34C26",
+        "CSS":"#663399",
+        "JavaScript":"#F1E05A"
+    }
+
     const [listShown, setListShown] = useState(false);
 
     function handleStar(){
@@ -28,7 +34,7 @@ export function Repo({ name, language, star, updated }) {
                 </h3>
                 <div className="flex gap-4 mt-2">
                     <div className="flex items-center gap-0.5">
-                        <div className="bg-[#663399] w-3 h-3 rounded-full"></div>
+                        <div style={{ backgroundColor: color[language] }} className="w-3 h-3 rounded-full"></div>
                         <span className="text-[#9198a1] text-xs">
                             {language}
                         </span>
