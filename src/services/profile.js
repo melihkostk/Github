@@ -20,8 +20,13 @@ export const getReadMe = async (name) => {
     return response.data;
 }
 
-export const getCommits = async (name) => {
-    const response = await api.get(`/repos/melihkostk/${name}/commits`);
+export const getCommits = async (name , page) => {
+    const response = await api.get(`/repos/melihkostk/${name}/commits` , {
+        params:{
+            page,
+            per_page:30
+        }
+    });
     return response.data;
 }
 

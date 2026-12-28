@@ -5,6 +5,9 @@ import { User } from "../components/User"
 import { getLiked } from "../services/profile"
 import { Repo } from "../components/Repo"
 import { useSearchParams } from "react-router"
+import { TypeMenu } from "../components/TypeMenu"
+import { LanguagesMenu } from "../components/LanguagesMenu"
+import { SortMenu } from "../components/SortMenu"
 
 export function Stars() {
 
@@ -18,6 +21,12 @@ export function Stars() {
 
     const [searchParams] = useSearchParams();
     const param = searchParams.get("q");
+
+    const [typeMenuShown, setTypeMenuShown] = useState(false);
+
+    const [languagesShown, setLanguagesShown] = useState(false);
+
+    const [sortMenuShown, setSortMenuShown] = useState(false);
 
     return (
         <div className="flex flex-col items-center bg-[#0d1117] min-h-screen">
@@ -53,15 +62,25 @@ export function Stars() {
                             <div className="flex justify-between items-center mt-4">
                                 <form method="get" action={`/stars?q=${q}`} className="flex flex-1 gap-2">
                                     <input name="q" value={q} onChange={(e) => setQ(e.target.value)} className="flex-1 border text-sm text-[#9198a1] pt-1.25 pr-2 pb-1.25 pl-8 border-[#3d444d] rounded-md" type="text" placeholder="Search stars" />
-                                    <button className="bg-[#212830] mr-2 flex items-center rounded-md px-3 text-sm text-white h-8 font-medium border border-[#3d444d]">Search</button>
+                                    <button className="bg-[#212830] cursor-pointer hover:bg-[#262c36] transition-colors duration-100 ease-in-out mr-2 flex items-center rounded-md px-3 text-sm text-white h-8 font-medium border border-[#3d444d]">Search</button>
                                 </form>
                                 <div className="flex flex-1 justify-end">
-                                    <button className="bg-[#212830] flex items-center rounded-md px-3 text-sm text-white h-8 font-medium border border-[#3d444d]">
-                                        Type: All
-                                    </button>
-                                    <button className="bg-[#212830] ml-2 flex items-center rounded-md px-3 text-sm text-white h-8 font-medium border border-[#3d444d]">
-                                        Sort by: Recently starred
-                                    </button>
+                                    <div className="relative">
+                                        <button onClick={() => setTypeMenuShown(prev => !prev)} className="bg-[#212830] hover:bg-[#262c36] transition-colors duration-100 ease-in-out cursor-pointer flex items-center rounded-md px-3 text-sm text-white h-8 font-medium border border-[#3d444d]">
+                                            Type: All
+                                        </button>
+                                        <TypeMenu setTypeMenuShown={setTypeMenuShown} typeMenuShown={typeMenuShown} />
+                                    </div>
+                                    <div className="relative ml-2">
+                                        <button onClick={() => setLanguagesShown(prev => !prev)} className="py-1.25 cursor-pointer hover:bg-[#262c36] transition-colors duration-100 ease-in-out px-4 text-sm font-medium border border-[#3d444d] bg-[#212830] text-[#f0f6fc] rounded-md">Language</button>
+                                        <LanguagesMenu setLanguagesShown={setLanguagesShown} languagesShown={languagesShown} liked={liked} />
+                                    </div>
+                                    <div className="relative">
+                                        <button onClick={() => setSortMenuShown(prev => !prev)} className="bg-[#212830] hover:bg-[#262c36] transition-colors duration-100 ease-in-out  cursor-pointer ml-2 flex items-center rounded-md px-3 text-sm text-white h-8 font-medium border border-[#3d444d]">
+                                            Sort by: Recently starred
+                                        </button>
+                                        <SortMenu sortMenuShown={sortMenuShown} setSortMenuShown={setSortMenuShown} />
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -72,7 +91,7 @@ export function Stars() {
                                         key={item?.id}
                                         name={item?.name}
                                         language={item?.language}
-                                        star={item?.stargazers_count} 
+                                        star={item?.stargazers_count}
                                     />
                                 ))}
                             </div>

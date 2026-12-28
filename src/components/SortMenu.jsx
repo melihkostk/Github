@@ -1,6 +1,6 @@
 export function SortMenu({setSortMenuShown , sortMenuShown}) {
     return (
-        <div className={`${sortMenuShown ? "visible" : "invisible"} rounded-md bg-black absolute border border-[#3d444d] w-75 right-0 top-10`}>
+        <div className={`${sortMenuShown ? "visible" : "invisible"} rounded-md z-10 bg-black absolute border border-[#3d444d] w-75 right-0 top-10`}>
             <div className="border-b border-[#3d444d] flex items-center w-full justify-between pl-4 pt-1.75 pb-1.75 pr-1.75">
                 <p className="text-xs text-[#f0f6fc] font-medium">Select type</p>
                 <button onClick={() => setSortMenuShown(false)} className="p-2 cursor-pointer text-[#9198a1] hover:text-[#f0f6fc]">
