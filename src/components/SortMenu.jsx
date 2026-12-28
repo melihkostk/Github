@@ -8,9 +8,9 @@ export function SortMenu({setSortMenuShown , sortMenuShown}) {
                 </button>
             </div>
             <div className="text-xs text-[#f0f6fc]">
-                <button className="block px-4 py-1.75 border-b border-[#3d444d] w-full text-start">Last Updated</button>
-                <button className="block px-4 py-1.75 border-b border-[#3d444d] w-full text-start">Name</button>
-                <button className="block px-4 py-1.75 w-full text-start">Stars</button>
+                <button className="block px-4 py-1.75 border-b border-[#3d444d] w-full text-start cursor-pointer hover:bg-[#656c7633]">Last Updated</button>
+                <button className="block px-4 py-1.75 border-b border-[#3d444d] w-full text-start cursor-pointer hover:bg-[#656c7633]">Name</button>
+                <button className="block px-4 py-1.75 w-full text-start cursor-pointer hover:bg-[#656c7633]">Stars</button>
             </div>
         </div>
     )

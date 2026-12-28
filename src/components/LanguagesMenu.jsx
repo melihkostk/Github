@@ -9,9 +9,9 @@ export function LanguagesMenu({ repos, setLanguagesShown, languagesShown }) {
                 </button>
             </div>
             <div className="text-xs text-[#f0f6fc]">
-                <button className="block border-b border-[#3d444d] w-full py-1.75 px-4 text-start">All</button>
+                <button className="block border-b cursor-pointer hover:bg-[#656c7633] border-[#3d444d] w-full py-1.75 px-4 text-start">All</button>
                 {repos.map(item => (
-                    <button className="block border-b border-[#3d444d] w-full py-1.75 px-4 text-start">{item.language}</button>
+                    <button className="block cursor-pointer hover:bg-[#656c7633] border-b border-[#3d444d] w-full py-1.75 px-4 text-start">{item.language}</button>
                 ))}
             </div>
         </div>
