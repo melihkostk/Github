@@ -6,7 +6,7 @@ export function BranchMenu({ branches, setBranchShown }) {
     const [q, setQ] = useState("");
 
     return (
-        <div className="absolute w-full bg-black rounded-md py-2 border border-[#3d444d]">
+        <div className="absolute w-full bg-black rounded-md py-2 z-10 border border-[#3d444d]">
             <div className="pb-2 border-b border-[#3d444d]">
                 <div className="px-2 pb-2 flex items-center justify-between">
                     <p className="text-sm text-[#f0f6fc] font-medium">Switch branches/tags</p>

@@ -156,7 +156,7 @@ export function RepositoryDetail() {
                                 <div className="flex items-center p-3 border-b border-[#3d444d] justify-between bg-[#151b23] rounded-t-md">
                                     <div className="flex items-center">
                                         <img data-component="Avatar" className="mr-2 shrink-0 prc-Avatar-Avatar-0xaUi rounded-full" alt="melihkostk" width={24} height={24} style={{ "--avatarSize-regular": "24px" }} src="https://avatars.githubusercontent.com/u/121607793?s=60&v=4" data-testid="github-avatar" />
-                                        <p className="mr-2 text-sm text-[#f0f6fc] font-medium">melihkostk</p>
+                                        <p className="mr-2 text-sm text-[#f0f6fc] font-medium hover:underline cursor-pointer">melihkostk</p>
                                         <div onMouseEnter={() => setCommitShown(true)} onMouseLeave={() => setCommitShown(false)} className="relative">
                                             <Link to={`/melihkostk/${name}/commits/${commits?.[0]?.sha}`} className="text-[#9198a1] text-sm hover:underline cursor-pointer hover:text-[#4493f8]">{commits?.[0]?.commit?.message}</Link>
                                             {commitShown && <LastCommit message={commits?.[0]?.commit?.message} author={commits?.[0]?.commit?.author?.name} avatar={commits?.[0]?.author?.avatar_url} />}
