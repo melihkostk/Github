@@ -85,3 +85,10 @@ export const getCommitDetail = async (name, sha) => {
     const response = await api.get(`/repos/melihkostk/${name}/commits/${sha}`);
     return response.data;
 }
+
+export const getContributors = async (name) => {
+    const response = await api.get(`/repos/melihkostk/${name}/contributors`, {
+        params: { per_page: 14 },
+    });
+    return response.data;
+}

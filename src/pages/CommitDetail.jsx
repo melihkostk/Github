@@ -13,7 +13,7 @@ export function CommitDetail() {
         getCommitDetail(name, sha).then(setCommitDetail)
     }, [name, sha])
 
-    const [fileShown, setFileShown] = useState(false);
+    const [fileShown, setFileShown] = useState(true);
 
     return (
         <div className="flex flex-col items-center bg-[#0d1117] min-h-screen">

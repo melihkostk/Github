@@ -2,11 +2,12 @@ import { Link, useParams } from "react-router"
 import { Header } from "../components/Header"
 import { FileCard } from "../components/FileCard";
 import { useEffect, useState } from "react";
-import { getBranches, getCommits, getFiles, getLanguages, getReadMe } from "../services/profile";
+import { getBranches, getCommits, getContributors, getFiles, getLanguages, getReadMe } from "../services/profile";
 import { BranchMenu } from "../components/BranchMenu";
 import { FileMenu } from "../components/FileMenu";
 import { CodeMenu } from "../components/CodeMenu";
 import { FileSearch } from "../components/FileSearch";
+import { ContributorsCard } from "../components/ContributorsCard";
 
 export function RepositoryDetail() {
 
@@ -46,6 +47,12 @@ export function RepositoryDetail() {
 
     useEffect(() => {
         getLanguages(name).then(setLanguages);
+    }, [name])
+
+    const [contributors, setContributors] = useState([]);
+
+    useEffect(() => {
+        getContributors(name).then(setContributors);
     }, [name])
 
     return (
@@ -275,11 +282,9 @@ export function RepositoryDetail() {
                     </div>
                     <div className="py-4 border-b border-[#3d444d]">
                         <h2 className="mb-2 text-xl text-[#f0f6fc]">Contributors</h2>
-                        <div className="flex items-center">
-                            <img data-component="Avatar" className="mr-2 shrink-0 prc-Avatar-Avatar-0xaUi rounded-full" alt="melihkostk" width={24} height={24} style={{ "--avatarSize-regular": "24px" }} src="https://avatars.githubusercontent.com/u/121607793?s=60&v=4" data-testid="github-avatar" />
-                            <p className="text-sm text-[#f0f6fc] font-medium">melihkostk</p>
-                            <p className="text-sm ml-1 text-[#9198a1]">Melih Kostak</p>
-                        </div>
+                        {contributors.map(item => (
+                            <ContributorsCard key={item.id} name={item.login} avatar={item.avatar_url} />
+                        ))}
                     </div>
                     <div className="py-4">
                         <h2 className="mb-2 text-xl text-[#f0f6fc]">Languages</h2>
