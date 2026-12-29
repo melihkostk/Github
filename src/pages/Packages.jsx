@@ -28,11 +28,11 @@ export function Packages() {
                         <div>
                             <h2 className="text-xl text-[#9198a1] text-center py-2">Choose a registry</h2>
                             <div className="grid grid-cols-3 gap-4">
-                                <PackageCard />
-                                <PackageCard />
-                                <PackageCard />
-                                <PackageCard />
-                                <PackageCard />
+                                <PackageCard title="Apache Maven" description="A default package manager used for the Java programming language and the Java runtime environment." />
+                                <PackageCard title="NuGet" description="A free and open source package manager used for the Microsoft development platforms including .NET." />
+                                <PackageCard title="RubyGems" description="A standard format for distributing Ruby programs and libraries used for the Ruby programming language." />
+                                <PackageCard title="npm" description="A package manager for JavaScript, included with Node.js. npm makes it easy for developers to share and reuse code." />
+                                <PackageCard title="Containers" description="A single place for your team to manage Docker images and decide who can see and access your images." />
                             </div>
                         </div>
                     </div>

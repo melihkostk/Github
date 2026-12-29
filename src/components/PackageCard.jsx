@@ -1,4 +1,4 @@
-export function PackageCard() {
+export function PackageCard({title, description}) {
     return (
         <div className="pt-4 pr-6 pb-6 pl-6 border border-[#3d444d] mb-6 rounded-md">
             <h2 className="flex items-center mb-4">
@@ -35,11 +35,11 @@ export function PackageCard() {
                     </svg>
                 </span>
                 <span className="text-2xl text-[#f0f6fc] font-medium">
-                    Apache Maven
+                    {title}
                 </span>
             </h2>
             <div className="mb-4">
-                <p className="text-xs text-[#9198a1]">A default package manager used for the Java programming language and the Java runtime environment.</p>
+                <p className="text-xs text-[#9198a1]">{description}</p>
             </div>
             <div>
                 <button className="bg-[#212830] border border-[#3d444d] rounded-md text-[#f0f6fc] text-xs font-medium py-0.75 px-3">Learn more</button>
