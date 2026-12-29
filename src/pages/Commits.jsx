@@ -81,7 +81,7 @@ export function Commits() {
                 </div>
             </div>
             <div className="w-full max-w-[80%] text-center flex items-center justify-center">
-                <button onClick={() => setPage(prev => prev - 1)} className="py-2 flex items-center px-1.5 rounded-md text-[#4493f8] text-sm hover:bg-[#656c7633] transition-colors duration-300 ease-in-out cursor-pointer">
+                <button disabled={page <= 1} onClick={() => setPage(prev => prev - 1)} className="py-2 flex items-center px-1.5 rounded-md disabled:text-[#656c76] disabled:cursor-auto disabled text-[#4493f8] text-sm enabled:hover:bg-[#656c7633] transition-colors duration-300 ease-in-out cursor-pointer">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left preview-icon"><path d="m15 18-6-6 6-6"/></svg>
                     Previous
                 </button>

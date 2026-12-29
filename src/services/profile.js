@@ -24,7 +24,7 @@ export const getCommits = async (name , page) => {
     const response = await api.get(`/repos/melihkostk/${name}/commits` , {
         params:{
             page,
-            per_page:30
+            per_page:35
         }
     });
     return response.data;
