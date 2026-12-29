@@ -19,7 +19,7 @@ export function FileDetail() {
 
     return (
         <div className="flex flex-col items-center bg-[#0d1117] min-h-screen">
-            <Header />
+            <Header name={name} />
             <div className="max-w-[95%] w-full">
                 <div className="flex justify-between items-center mt-4">
                     <div className="flex">
@@ -55,7 +55,7 @@ export function FileDetail() {
                     <div className="border border-[#3d444d] rounded-md">
                         <div className="text-xs text-[#9198a1] rounded-t-md p-2 bg-[#151b23] border-b border-[#3d444d] flex justify-between items-center">
                             <div>
-                                13 lines (13 loc) · {fileDetail?.size} Bytes
+                                {fileDetail?.size} Bytes
                             </div>
                             <div className="flex items-center">
                                 <a href={fileDetail?.download_url} className="border flex items-center justify-center border-[#3d444d] cursor-pointer h-7 text-[#f0f6fc] hover:bg-[#262c36] transition-colors duration-300 ease-in-out text-xs font-medium rounded-l-md px-2 bg-[#212830]">

@@ -57,7 +57,7 @@ export function RepositoryDetail() {
 
     return (
         <div className="flex flex-col items-center bg-[#0d1117] min-h-screen">
-            <Header />
+            <Header name={name} />
             <div className="max-w-[80%] w-full p-4 border-b border-[#3d444d]">
                 <div className="flex items-center justify-between">
                     <div className="flex items-center">
@@ -276,9 +276,9 @@ export function RepositoryDetail() {
                         <p className="text-[#4493f8] text-xs underline">Create a new release</p>
                     </div>
                     <div className="py-4 border-b border-[#3d444d]">
-                        <h2 className="mb-2 text-xl text-[#f0f6fc]">Releases</h2>
-                        <p className="text-xs text-[#9198a1]">No releases published</p>
-                        <p className="text-[#4493f8] text-xs underline">Create a new release</p>
+                        <h2 className="mb-2 text-xl text-[#f0f6fc]">Packages</h2>
+                        <p className="text-xs text-[#9198a1]">No packages published</p>
+                        <p className="text-[#4493f8] text-xs underline">Publish your first package</p>
                     </div>
                     <div className="py-4 border-b border-[#3d444d]">
                         <h2 className="mb-2 text-xl text-[#f0f6fc]">Contributors</h2>

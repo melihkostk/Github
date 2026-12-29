@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 
-export function Header({ repos, page }) {
+export function Header({ repos, page, name }) {
     return (
         <div className="bg-black flex flex-col w-full">
             <div className="flex items-center">
@@ -15,7 +15,7 @@ export function Header({ repos, page }) {
                     </Link>
                 </div>
                 <div className="pt-4 pb-1 flex-1 flex justify-between items-center">
-                    <span className="text-[#f0f6fc] text-sm font-medium">melihkostk</span>
+                    <span className="text-[#f0f6fc] text-sm font-medium">{name ? `melihkostk / ${name}` : "melihkostk"}</span>
                     <div className="border border-[#3d444d] rounded-md flex">
                         <button className="text-[#9198a1] appearance-none text-sm h-8 px-3 border-r border-[#3d444d]">Type <kbd className="w-4 h-4 rounded-md border border-[#9198a1]">/</kbd> to search</button>
                         <button className="w-8 flex items-center justify-center">
