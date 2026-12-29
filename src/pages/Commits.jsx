@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { Footer } from "../components/Footer"
 import { Header } from "../components/Header"
-import { getCommits } from "../services/profile";
+import { getCommitCount, getCommits } from "../services/profile";
 import { useParams } from "react-router";
 import { CommitCard } from "../components/CommitCard";
 
@@ -15,7 +15,17 @@ export function Commits() {
 
     useEffect(() => {
         getCommits(name, page).then(setCommits);
-    }, [name , page])
+    }, [name, page])
+
+    const [commitCount, setCommitCount] = useState(null);
+
+    useEffect(() => {
+        getCommitCount(name)
+            .then(setCommitCount)
+            .catch((error) => console.log(error.response?.status));
+    }, [name]);
+
+    const totalPage = Math.ceil(commitCount / 35);
 
     return (
         <div className="flex flex-col items-center bg-[#0d1117] min-h-screen">
@@ -81,13 +91,13 @@ export function Commits() {
                 </div>
             </div>
             <div className="w-full max-w-[80%] text-center flex items-center justify-center">
-                <button disabled={page <= 1} onClick={() => setPage(prev => prev - 1)} className="py-2 flex items-center px-1.5 rounded-md disabled:text-[#656c76] disabled:cursor-auto disabled text-[#4493f8] text-sm enabled:hover:bg-[#656c7633] transition-colors duration-300 ease-in-out cursor-pointer">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left preview-icon"><path d="m15 18-6-6 6-6"/></svg>
+                <button disabled={page <= 1} onClick={() => setPage(prev => prev - 1)} className="py-2 flex items-center px-1.5 rounded-md disabled:text-[#656c76] disabled:cursor-auto text-[#4493f8] text-sm enabled:hover:bg-[#656c7633] transition-colors duration-300 ease-in-out cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-chevron-left preview-icon"><path d="m15 18-6-6 6-6" /></svg>
                     Previous
                 </button>
-                <button onClick={() => setPage(prev => prev + 1)} className="py-2 flex items-center px-1.5 rounded-md text-[#4493f8] text-sm hover:bg-[#656c7633] transition-colors duration-300 ease-in-out cursor-pointer">
+                <button disabled={page >= totalPage} onClick={() => setPage(prev => prev + 1)} className="py-2 flex items-center px-1.5 rounded-md disabled:text-[#656c76] disabled:cursor-auto text-[#4493f8] text-sm enabled:hover:bg-[#656c7633] transition-colors duration-300 ease-in-out cursor-pointer">
                     Next
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right preview-icon"><path d="m9 18 6-6-6-6"/></svg> 
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-chevron-right preview-icon"><path d="m9 18 6-6-6-6" /></svg>
                 </button>
             </div>
             <div className="w-full max-w-[80%]">

@@ -20,15 +20,23 @@ export const getReadMe = async (name) => {
     return response.data;
 }
 
-export const getCommits = async (name , page) => {
-    const response = await api.get(`/repos/melihkostk/${name}/commits` , {
-        params:{
+export const getCommits = async (name, page) => {
+    const response = await api.get(`/repos/melihkostk/${name}/commits`, {
+        params: {
             page,
-            per_page:35
+            per_page: 35
         }
     });
     return response.data;
 }
+
+export const getCommitCount = async (name) => {
+    const response = await api.get(`/repos/melihkostk/${name}/commits`, {
+        params: { per_page: 1 },
+    });
+    const last = response.headers.link?.match(/[?&]page=(\d+)>; rel="last"/);
+    return last ? Number(last[1]) : response.data.length;
+};
 
 export const getBranches = async (name) => {
     const response = await api.get(`/repos/melihkostk/${name}/branches`);
