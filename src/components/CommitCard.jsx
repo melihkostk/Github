@@ -1,10 +1,14 @@
-export function CommitCard({ message, sha, author, date }) {
+import { Link } from "react-router"
+
+export function CommitCard({ message, sha, author, date, name }) {
     return (
-        <div className="border border-[#3d444db3] rounded-md flex justify-between items-center p-3 mb-2">
+        <div className="border border-[#3d444db3] hover:bg-[#151b23] transition-colors duration-300 ease-in-out rounded-md flex justify-between items-center p-3 mb-2">
             <div>
-                <p className="text-[#f0f6fc] font-medium">{message}</p>
+                <Link to={`/melihkostk/${name}/commits/${sha}`} className="text-[#f0f6fc] font-medium hover:underline cursor-pointer">{message}</Link>
                 <div className="mt-1">
-                    <p className="text-xs text-[#9198a1]">{author} committed on {date.split("T")[0]}</p>
+                    <p className="text-xs text-[#9198a1]">
+                        {author} committed on {date.split("T")[0]}
+                    </p>
                 </div>
             </div>
             <div className="flex items-center gap-1">

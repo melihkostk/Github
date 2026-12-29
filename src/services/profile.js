@@ -80,3 +80,8 @@ export const updateProfile = async (name, bio, company, location, blog, twitter_
     });
     return response.data;
 }
+
+export const getCommitDetail = async (name, sha) => {
+    const response = await api.get(`/repos/melihkostk/${name}/commits/${sha}`);
+    return response.data;
+}

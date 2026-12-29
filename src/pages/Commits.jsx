@@ -86,6 +86,7 @@ export function Commits() {
                             sha={item?.sha}
                             author={item?.commit?.author?.name}
                             date={item?.commit?.author?.date}
+                            name={name}
                         />
                     ))}
                 </div>
