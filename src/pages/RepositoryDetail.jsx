@@ -8,6 +8,7 @@ import { FileMenu } from "../components/FileMenu";
 import { CodeMenu } from "../components/CodeMenu";
 import { FileSearch } from "../components/FileSearch";
 import { ContributorsCard } from "../components/ContributorsCard";
+import { LastCommit } from "../components/LastCommit";
 
 export function RepositoryDetail() {
 
@@ -54,6 +55,8 @@ export function RepositoryDetail() {
     useEffect(() => {
         getContributors(name).then(setContributors);
     }, [name])
+
+    const [commitShown, setCommitShown] = useState(false);
 
     return (
         <div className="flex flex-col items-center bg-[#0d1117] min-h-screen">
@@ -154,17 +157,31 @@ export function RepositoryDetail() {
                                     <div className="flex items-center">
                                         <img data-component="Avatar" className="mr-2 shrink-0 prc-Avatar-Avatar-0xaUi rounded-full" alt="melihkostk" width={24} height={24} style={{ "--avatarSize-regular": "24px" }} src="https://avatars.githubusercontent.com/u/121607793?s=60&v=4" data-testid="github-avatar" />
                                         <p className="mr-2 text-sm text-[#f0f6fc] font-medium">melihkostk</p>
-                                        <p className="text-[#9198a1] text-sm">Repos and liked repos taken from api</p>
+                                        <div onMouseEnter={() => setCommitShown(true)} onMouseLeave={() => setCommitShown(false)} className="relative">
+                                            <Link to={`/melihkostk/${name}/commits/${commits?.[0]?.sha}`} className="text-[#9198a1] text-sm hover:underline cursor-pointer hover:text-[#4493f8]">{commits?.[0]?.commit?.message}</Link>
+                                            {commitShown && <LastCommit message={commits?.[0]?.commit?.message} author={commits?.[0]?.commit?.author?.name} avatar={commits?.[0]?.author?.avatar_url} />}
+                                        </div>
                                     </div>
-                                    <div className="flex items-center hover:bg-[#656c7633] transition-colors duration-300 ease-in-out p-1 rounded-md">
-                                        <span className="mr-1">
-                                            <svg data-component="Octicon" aria-hidden="true" focusable="false" className="octicon octicon-history" viewBox="0 0 16 16" width="16" height="16" fill="#9198a1" style={{ verticalAlign: 'text-bottom' }}>
-                                                <path d="m.427 1.927 1.215 1.215a8.002 8.002 0 1 1-1.6 5.685.75.75 0 1 1 1.493-.154 6.5 6.5 0 1 0 1.18-4.458l1.358 1.358A.25.25 0 0 1 3.896 6H.25A.25.25 0 0 1 0 5.75V2.104a.25.25 0 0 1 .427-.177ZM7.75 4a.75.75 0 0 1 .75.75v2.992l2.028.812a.75.75 0 0 1-.557 1.392l-2.5-1A.751.751 0 0 1 7 8.25v-3.5A.75.75 0 0 1 7.75 4Z" />
-                                            </svg>
-                                        </span>
-                                        <Link to={`/melihkostk/${name}/commits/main`} className="text-[#f0f6fc] text-xs font-medium cursor-pointer">
-                                            <span>{commits?.length}</span> Commits
-                                        </Link>
+                                    <div className="flex items-center gap-2">
+                                        <div className="text-xs text-[#9198a1]">
+                                            <Link to={`/melihkostk/${name}/commits/${commits?.[0]?.sha}`} className="hover:underline cursor-pointer relative hover:text-[#4493f8]">
+                                                {commits?.[0]?.sha.slice(0, 7)}
+                                            </Link>
+                                            <escape> · </escape>
+                                            <span>
+                                                {commits?.[0]?.commit?.committer?.date.split("T")[0]}
+                                            </span>
+                                        </div>
+                                        <div className="flex items-center hover:bg-[#656c7633] transition-colors duration-300 ease-in-out p-1 rounded-md">
+                                            <span className="mr-1">
+                                                <svg data-component="Octicon" aria-hidden="true" focusable="false" className="octicon octicon-history" viewBox="0 0 16 16" width="16" height="16" fill="#9198a1" style={{ verticalAlign: 'text-bottom' }}>
+                                                    <path d="m.427 1.927 1.215 1.215a8.002 8.002 0 1 1-1.6 5.685.75.75 0 1 1 1.493-.154 6.5 6.5 0 1 0 1.18-4.458l1.358 1.358A.25.25 0 0 1 3.896 6H.25A.25.25 0 0 1 0 5.75V2.104a.25.25 0 0 1 .427-.177ZM7.75 4a.75.75 0 0 1 .75.75v2.992l2.028.812a.75.75 0 0 1-.557 1.392l-2.5-1A.751.751 0 0 1 7 8.25v-3.5A.75.75 0 0 1 7.75 4Z" />
+                                                </svg>
+                                            </span>
+                                            <Link to={`/melihkostk/${name}/commits/main`} className="text-[#f0f6fc] text-xs font-medium cursor-pointer">
+                                                <span>{commits?.length}</span> Commits
+                                            </Link>
+                                        </div>
                                     </div>
                                 </div>
                                 <div>
@@ -177,9 +194,6 @@ export function RepositoryDetail() {
                                         />
                                     ))}
                                 </div>
-                            </div>
-                            <div>
-
                             </div>
                         </div>
                     </div>
@@ -197,17 +211,17 @@ export function RepositoryDetail() {
                                     </span>
                                 </div>
                             </div>
-                            <div className={`p-8 text-[#f0f6fc] ${!readme ? "flex items-center justify-center" : "" }`}>
+                            <div className={`p-8 text-[#f0f6fc] ${!readme ? "flex items-center justify-center" : ""}`}>
                                 {readme ? <pre>
                                     <code className="text-wrap">{readme?.content ? atob(readme.content.replace(/\n/g, '')) : ''}</code>
                                 </pre> : <div className="flex flex-col items-center">
-                                        <span className="mb-2">
-                                            <svg viewBox="0 0 24 24" width="32" height="32" fill="#9198a1" aria-hidden="true"><path d="M0 3.75A.75.75 0 0 1 .75 3h7.497c1.566 0 2.945.8 3.751 2.014A4.495 4.495 0 0 1 15.75 3h7.5a.75.75 0 0 1 .75.75v15.063a.752.752 0 0 1-.755.75l-7.682-.052a3 3 0 0 0-2.142.878l-.89.891a.75.75 0 0 1-1.061 0l-.902-.901a2.996 2.996 0 0 0-2.121-.879H.75a.75.75 0 0 1-.75-.75Zm12.75 15.232a4.503 4.503 0 0 1 2.823-.971l6.927.047V4.5h-6.75a3 3 0 0 0-3 3ZM11.247 7.497a3 3 0 0 0-3-2.997H1.5V18h6.947c1.018 0 2.006.346 2.803.98Z"/></svg>
-                                        </span>
-                                        <h2 className="text-base text-[#f0f6fc] mb-1 font-medium">Add a README</h2>
-                                        <p className="text-sm text-[#9198a1]">Help people interested in this repository understand your project.</p>
-                                        <button className="bg-[#238636] hover:bg-[#29903b] transition-colors duration-300 ease-in-out cursor-pointer mt-4 h-8 text-sm text-white font-medium rounded-md px-3">Add a README</button>
-                                    
+                                    <span className="mb-2">
+                                        <svg viewBox="0 0 24 24" width="32" height="32" fill="#9198a1" aria-hidden="true"><path d="M0 3.75A.75.75 0 0 1 .75 3h7.497c1.566 0 2.945.8 3.751 2.014A4.495 4.495 0 0 1 15.75 3h7.5a.75.75 0 0 1 .75.75v15.063a.752.752 0 0 1-.755.75l-7.682-.052a3 3 0 0 0-2.142.878l-.89.891a.75.75 0 0 1-1.061 0l-.902-.901a2.996 2.996 0 0 0-2.121-.879H.75a.75.75 0 0 1-.75-.75Zm12.75 15.232a4.503 4.503 0 0 1 2.823-.971l6.927.047V4.5h-6.75a3 3 0 0 0-3 3ZM11.247 7.497a3 3 0 0 0-3-2.997H1.5V18h6.947c1.018 0 2.006.346 2.803.98Z" /></svg>
+                                    </span>
+                                    <h2 className="text-base text-[#f0f6fc] mb-1 font-medium">Add a README</h2>
+                                    <p className="text-sm text-[#9198a1]">Help people interested in this repository understand your project.</p>
+                                    <button className="bg-[#238636] hover:bg-[#29903b] transition-colors duration-300 ease-in-out cursor-pointer mt-4 h-8 text-sm text-white font-medium rounded-md px-3">Add a README</button>
+
                                 </div>}
                             </div>
                         </div>
@@ -240,7 +254,7 @@ export function RepositoryDetail() {
                             </a>
                             <a className="block text-[#9198a1] hover:text-[#4493f8] text-sm mt-2" href="">
                                 <span>
-                                    <svg aria-hidden="true" focusable="false" className="mr-2 inline-block align-text-bottom" viewBox="0 0 16 16" width="16" height="16"fill="currentColor">
+                                    <svg aria-hidden="true" focusable="false" className="mr-2 inline-block align-text-bottom" viewBox="0 0 16 16" width="16" height="16" fill="currentColor">
                                         <path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Zm0 2.445L6.615 5.5a.75.75 0 0 1-.564.41l-3.097.45 2.24 2.184a.75.75 0 0 1 .216.664l-.528 3.084 2.769-1.456a.75.75 0 0 1 .698 0l2.77 1.456-.53-3.084a.75.75 0 0 1 .216-.664l2.24-2.183-3.096-.45a.75.75 0 0 1-.564-.41L8 2.694Z" />
                                     </svg>
                                 </span>
@@ -271,23 +285,23 @@ export function RepositoryDetail() {
                         </div>
                     </div>
                     <div className="py-4 border-b border-[#3d444d]">
-                        <h2 className="mb-3 text-xl text-[#f0f6fc]">Releases</h2>
+                        <h2 className="mb-3 text-[#f0f6fc] font-medium text-base">Releases</h2>
                         <p className="text-xs text-[#9198a1]">No releases published</p>
-                        <p className="text-[#4493f8] text-xs underline">Create a new release</p>
+                        <p className="text-[#4493f8] text-xs underline hover:no-underline">Create a new release</p>
                     </div>
                     <div className="py-4 border-b border-[#3d444d]">
-                        <h2 className="mb-2 text-xl text-[#f0f6fc]">Packages</h2>
+                        <h2 className="mb-2 text-[#f0f6fc] font-medium text-base">Packages</h2>
                         <p className="text-xs text-[#9198a1]">No packages published</p>
-                        <p className="text-[#4493f8] text-xs underline">Publish your first package</p>
+                        <Link to={"/packages"} className="text-[#4493f8] text-xs underline hover:no-underline">Publish your first package</Link>
                     </div>
                     <div className="py-4 border-b border-[#3d444d]">
-                        <h2 className="mb-2 text-xl text-[#f0f6fc]">Contributors</h2>
+                        <h2 className="mb-2 text-base font-medium text-[#f0f6fc]">Contributors</h2>
                         {contributors.map(item => (
                             <ContributorsCard key={item.id} name={item.login} avatar={item.avatar_url} />
                         ))}
                     </div>
                     <div className="py-4">
-                        <h2 className="mb-2 text-xl text-[#f0f6fc]">Languages</h2>
+                        <h2 className="mb-2 text-base font-medium text-[#f0f6fc]">Languages</h2>
                         <div className="w-full rounded-full h-2 bg-[#f1e05a]"></div>
                         <div className="flex items-center text-xs font-medium gap-2 mt-2 text-[#f0f6fc]">
                             {Object.entries(languages).map(([name, bytes], _, all) => {

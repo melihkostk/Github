@@ -29,7 +29,7 @@ export function Commits() {
 
     return (
         <div className="flex flex-col items-center bg-[#0d1117] min-h-screen">
-            <Header />
+            <Header name={name} />
             <div className="max-w-[80%] w-full border-b border-[#3d444d] pt-6 mb-4">
                 <h1 className="text-[#f0f6fc] pb-2 text-2xl font-normal">Commits</h1>
             </div>
