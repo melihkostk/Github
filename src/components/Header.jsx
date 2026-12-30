@@ -15,7 +15,9 @@ export function Header({ repos, name }) {
                     </Link>
                 </div>
                 <div className="pt-4 pb-1 flex-1 flex justify-between items-center">
-                    <span className="text-[#f0f6fc] text-sm font-medium">{name ? `melihkostk / ${name}` : "melihkostk"}</span>
+                    <div className="text-[#f0f6fc] text-sm font-medium">
+                        {name ? <div><Link to={"/melihkostk"}>melihkostk</Link> / <Link to={`/melihkostk/${name}`}>{name}</Link></div> : <Link>melihkostk</Link>}
+                    </div>
                     <div className="border border-[#3d444d] rounded-md flex">
                         <button className="text-[#9198a1] appearance-none text-sm h-8 px-3 border-r border-[#3d444d]">Type <kbd className="w-4 h-4 rounded-md border border-[#9198a1]">/</kbd> to search</button>
                         <button className="w-8 flex items-center justify-center">
@@ -108,13 +110,13 @@ export function Header({ repos, name }) {
             </div> : <div className="flex items-center font-normal text-white text-sm gap-2 border-b border-[#3d444d] pt-2 px-4">
                 <div>
                     <Link to={`/melihkostk/${name}`} className="py-1.5 rounded-md px-2 flex items-center mb-2 gap-2 hover:bg-[#656c7633] transition-colors duration-300 ease-in-out" href="">
-                        <svg viewBox="0 0 16 16" width="16" height="16" fill="#9198a1"><path d="m11.28 3.22 4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L13.94 8l-3.72-3.72a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215Zm-6.56 0a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L2.06 8l3.72 3.72a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L.47 8.53a.75.75 0 0 1 0-1.06Z"/></svg>
+                        <svg viewBox="0 0 16 16" width="16" height="16" fill="#9198a1"><path d="m11.28 3.22 4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L13.94 8l-3.72-3.72a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215Zm-6.56 0a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L2.06 8l3.72 3.72a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L.47 8.53a.75.75 0 0 1 0-1.06Z" /></svg>
                         <span>Code</span>
                     </Link>
                 </div>
                 <div>
                     <Link className="py-1.5 rounded-md px-2 flex items-center mb-2 gap-2 hover:bg-[#656c7633] transition-colors duration-300 ease-in-out" to={"/melihkostk"} href="">
-                        <svg viewBox="0 0 16 16" width="16" height="16" fill="#9198a1"><path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Z"/></svg>
+                        <svg viewBox="0 0 16 16" width="16" height="16" fill="#9198a1"><path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z" /><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Z" /></svg>
                         <span>Issues</span>
                     </Link>
                 </div>

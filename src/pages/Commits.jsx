@@ -28,6 +28,8 @@ export function Commits() {
 
     const totalPage = Math.ceil(commitCount / 35);
 
+    const [userShown, setUserShown] = useState(false);
+
     return (
         <div className="flex flex-col items-center bg-[#0d1117] min-h-screen">
             <Header name={name} />
@@ -51,7 +53,7 @@ export function Commits() {
                         </button>
                     </div>
                     <div className="flex items-center gap-2 relative">
-                        <button className="flex cursor-pointer items-center bg-[#212830] px-2 rounded-md border border-[#3d444d] h-8">
+                        <button onClick={() => setUserShown(prev => !prev)} className="flex cursor-pointer items-center bg-[#212830] px-2 rounded-md border border-[#3d444d] h-8">
                             <span className="mr-2">
                                 <svg data-component="Octicon" aria-hidden="true" focusable="false" className="octicon octicon-people fgColor-muted" viewBox="0 0 16 16" width="16" height="16" fill="#9198a1" style={{ verticalAlign: 'text-bottom' }}>
                                     <path d="M2 5.5a3.5 3.5 0 1 1 5.898 2.549 5.508 5.508 0 0 1 3.034 4.084.75.75 0 1 1-1.482.235 4 4 0 0 0-7.9 0 .75.75 0 0 1-1.482-.236A5.507 5.507 0 0 1 3.102 8.05 3.493 3.493 0 0 1 2 5.5ZM11 4a3.001 3.001 0 0 1 2.22 5.018 5.01 5.01 0 0 1 2.56 3.012.749.749 0 0 1-.885.954.752.752 0 0 1-.549-.514 3.507 3.507 0 0 0-2.522-2.372.75.75 0 0 1-.574-.73v-.352a.75.75 0 0 1 .416-.672A1.5 1.5 0 0 0 11 5.5.75.75 0 0 1 11 4Zm-5.5-.5a2 2 0 1 0-.001 3.999A2 2 0 0 0 5.5 3.5Z" />
@@ -64,7 +66,7 @@ export function Commits() {
                                 </svg>
                             </span>
                         </button>
-                        <UserMenu commits={commits} name={name} />
+                        <UserMenu userShown={userShown} commits={commits} name={name} />
                     </div>
                 </div>
                 <div>

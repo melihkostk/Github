@@ -97,3 +97,8 @@ export const getActivity = async (name) => {
     const response = await api.get(`/repos/melihkostk/${name}/events`);
     return response.data;
 }
+
+export const getWatchers = async (name) => {
+  const response = await api.get(`/repos/melihkostk/${name}/subscribers`);
+  return response.data;
+};
