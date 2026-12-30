@@ -307,9 +307,9 @@ export function RepositoryDetail() {
                             {Object.entries(languages).map(([name, bytes], _, all) => {
                                 const total = all.reduce((sum, [, b]) => sum + b, 0);
                                 return (
-                                    <p key={name}>
+                                    (((bytes / total) * 100).toFixed(1) > 0 && <p key={name}>
                                         {name} {((bytes / total) * 100).toFixed(1)}%
-                                    </p>
+                                    </p>)
                                 );
                             })}
                         </div>
