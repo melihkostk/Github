@@ -92,3 +92,8 @@ export const getContributors = async (name) => {
     });
     return response.data;
 }
+
+export const getActivity = async (name) => {
+    const response = await api.get(`/repos/melihkostk/${name}/events`);
+    return response.data;
+}

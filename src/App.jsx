@@ -12,6 +12,7 @@ import { Tags } from './pages/Tags'
 import { NotFound } from './pages/NotFound'
 import { FileTree } from './pages/FileTree'
 import { CommitDetail } from './pages/CommitDetail'
+import { Activity } from './pages/Activity'
 
 function App() {
 
@@ -27,6 +28,7 @@ function App() {
           <Route path='/melihkostk/:name/commits/main' element={<Commits />}></Route>
           <Route path='/melihkostk/:name/commits/:sha' element={<CommitDetail />}></Route>
           <Route path='/melihkostk/:name/branches' element={<Branches />}></Route>
+          <Route path='/melihkostk/:name/activity' element={<Activity />}></Route>
           <Route path='/melihkostk/:name/tags' element={<Tags />}></Route>
           <Route path='/melihkostk/:name/blob/main/*' element={<FileDetail />}></Route>
           <Route path="/melihkostk/:name/tree/main/*" element={<FileTree />}></Route>
