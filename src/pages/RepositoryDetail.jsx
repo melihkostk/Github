@@ -272,22 +272,7 @@ export function RepositoryDetail() {
                                     0 watching
                                 </span>
                             </Link>
-                            <a className="block text-[#9198a1] hover:text-[#4493f8] text-sm mt-2" href="">
-                                <span>
-                                    <svg aria-hidden="true" focusable="false" className="mr-2 inline-block align-text-bottom" viewBox="0 0 16 16" width="16" height="16" fill="currentColor">
-                                        <path d="M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-1.5v2.128a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25 0 1 1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Zm6.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-3 8.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z" />
-                                    </svg>
-                                </span>
-                                <span>
-                                    0 forks
-                                </span>
-                            </a>
                         </div>
-                    </div>
-                    <div className="py-4 border-b border-[#3d444d]">
-                        <h2 className="mb-3 text-[#f0f6fc] font-medium text-base">Releases</h2>
-                        <p className="text-xs text-[#9198a1]">No releases published</p>
-                        <p className="text-[#4493f8] text-xs underline hover:no-underline">Create a new release</p>
                     </div>
                     <div className="py-4 border-b border-[#3d444d]">
                         <h2 className="mb-2 text-[#f0f6fc] font-medium text-base">Packages</h2>

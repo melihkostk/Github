@@ -1,6 +1,6 @@
 export function CodeMenu({ name }) {
     return (
-        <div className="absolute bg-black right-full rounded-xl border border-[#3d444d] min-w-48 w-100">
+        <div className="absolute z-10 bg-black right-full rounded-xl border border-[#3d444d] min-w-48 w-100">
             <div className="px-2 pt-2 border-b border-[#3d444d]">
                 <button className="text-sm text-[#f0f6fc] py-1.5 px-2 mb-2">
                     Local

@@ -1,5 +1,5 @@
 export function FileMenu() {
-    return <div className="absolute top-9 w-40 left-0 bg-black rounded-xl py-2 border border-[#3d444d]">
+    return <div className="absolute z-10 top-9 w-40 left-0 bg-black rounded-xl py-2 border border-[#3d444d]">
         <div className="flex items-center px-2 py-1.5 mr-2">
             <span className="mr-2">
                 <svg

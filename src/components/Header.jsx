@@ -15,8 +15,8 @@ export function Header({ repos, name }) {
                     </Link>
                 </div>
                 <div className="pt-4 pb-1 flex-1 flex justify-between items-center">
-                    <div className="text-[#f0f6fc] text-sm font-medium">
-                        {name ? <div><Link to={"/melihkostk"}>melihkostk</Link> / <Link to={`/melihkostk/${name}`}>{name}</Link></div> : <Link>melihkostk</Link>}
+                    <div className="text-[#f0f6fc] text-sm">
+                        {name ? <div><Link to={"/melihkostk"}>melihkostk</Link> / <Link className="font-medium" to={`/melihkostk/${name}`}>{name}</Link></div> : <Link>melihkostk</Link>}
                     </div>
                     <div className="border border-[#3d444d] rounded-md flex">
                         <button className="text-[#9198a1] appearance-none text-sm h-8 px-3 border-r border-[#3d444d]">Type <kbd className="w-4 h-4 rounded-md border border-[#9198a1]">/</kbd> to search</button>
