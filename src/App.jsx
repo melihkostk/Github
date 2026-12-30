@@ -14,6 +14,7 @@ import { FileTree } from './pages/FileTree'
 import { CommitDetail } from './pages/CommitDetail'
 import { Activity } from './pages/Activity'
 import { Watchers } from './pages/Watchers'
+import { Stargazers } from './pages/Stargazers'
 
 function App() {
 
@@ -30,6 +31,7 @@ function App() {
           <Route path='/melihkostk/:name/commits/:sha' element={<CommitDetail />}></Route>
           <Route path='/melihkostk/:name/branches' element={<Branches />}></Route>
           <Route path='/melihkostk/:name/watchers' element={<Watchers />}></Route>
+          <Route path='/melihkostk/:name/stargazers' element={<Stargazers />}></Route>
           <Route path='/melihkostk/:name/activity' element={<Activity />}></Route>
           <Route path='/melihkostk/:name/tags' element={<Tags />}></Route>
           <Route path='/melihkostk/:name/blob/main/*' element={<FileDetail />}></Route>

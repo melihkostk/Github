@@ -102,3 +102,8 @@ export const getWatchers = async (name) => {
   const response = await api.get(`/repos/melihkostk/${name}/subscribers`);
   return response.data;
 };
+
+export const getStargazers = async (name) => {
+    const response = await api.get(`/repos/melihkostk/${name}/stargazers`);
+    return response.data;
+}
